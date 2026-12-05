@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b842a5714991513e170b414fc6cc1565505b26ca456e8eaba8d81086bf61f8de",
+  "pageVersion": "sha256:5e7717d9218d26bfc68e1499422d056c5ad8b03ac84097364468b27630c0ea2d",
   "claims": [
     {
       "id": "claim_5ca8efaadf1944cab1cc36d73b5006bc",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:3fc67b97a7ab51b7c79eab4a677564c3f98a00dcb3eccdbaf022d7d9759e2d4d"
+          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:3fc67b97a7ab51b7c79eab4a677564c3f98a00dcb3eccdbaf022d7d9759e2d4d"
+          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
         }
       ]
     },
@@ -78,7 +78,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:3fc67b97a7ab51b7c79eab4a677564c3f98a00dcb3eccdbaf022d7d9759e2d4d"
+          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
         }
       ]
     },
@@ -88,13 +88,43 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:3fc67b97a7ab51b7c79eab4a677564c3f98a00dcb3eccdbaf022d7d9759e2d4d"
+          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
+        }
+      ]
+    },
+    {
+      "id": "claim_19e4da195dbb455c83893f892fdbc0c9",
+      "statement": "procedure-checklist, listed in developer-workflow-skills, saves agreed steps as a reusable Markdown checklist and records progress while preserving completed steps and result links.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f6feaaa5d9146f9be821d6a42563875",
+      "statement": "The model-quality-compare default GPT pilot uses four CLI calls with 24 original text cases and objective grading, never silently switches to API billing, and reached 100% for both models without establishing a general winner.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae360184f30144f6a132c4add307ea54",
+      "statement": "The model-quality-compare artifact workflow uses independent writable starter copies, frozen executable checks and separate blinded review, with an expanded low-effort evaluation and a fresh-session Terra/Sonnet comparison preserved as evidence.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-18T06:03:37.679Z"
+    "at": "2026-12-05T10:03:15.983Z"
   }
 }
