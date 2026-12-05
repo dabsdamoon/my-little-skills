@@ -41,6 +41,7 @@ relicensing of all material in this repository.
 | `model-quality-compare` | `plugins/research-workflow-skills/skills/model-quality-compare`<br>`skills/model-quality-compare` |
 | `notion-dashboard-builder` | `plugins/notion-workspace-skills/skills/notion-dashboard-builder`<br>`skills/notion-dashboard-builder` |
 | `pr-creator` | `plugins/developer-workflow-skills/skills/pr-creator` |
+| `procedure-checklist` | `plugins/developer-workflow-skills/skills/procedure-checklist`<br>`skills/procedure-checklist` |
 | `product-context` | `plugins/product-context-skills/skills/product-context`<br>`skills/product-context` |
 | `prompt-optimizer` | `plugins/developer-workflow-skills/skills/prompt-optimizer`<br>`skills/prompt-optimizer` |
 | `reconcile-scope-delta` | `plugins/fde-estimation-skills/skills/reconcile-scope-delta` |
