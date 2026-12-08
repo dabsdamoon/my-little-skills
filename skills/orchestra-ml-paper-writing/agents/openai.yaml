@@ -1,0 +1,4 @@
+interface:
+  display_name: "ML Paper Writing (Orchestra Research)"
+  short_description: "Original Orchestra Research ML paper workflow"
+  default_prompt: "Use $orchestra-ml-paper-writing to draft this ML conference paper from the research repo with verified citations."

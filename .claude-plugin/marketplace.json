@@ -80,7 +80,7 @@
     },
     {
       "name": "research-workflow-skills",
-      "description": "Research workflows: controlled subscription model comparisons, autonomous experiment iteration, and evidence-based experiment diagnosis",
+      "description": "Research workflows: controlled subscription model comparisons, autonomous experiment iteration, evidence-based experiment diagnosis, ML paper writing (Orchestra Research, claude-scholar, and evidence-grounded variants), and paper review",
       "source": "./plugins/research-workflow-skills"
     },
     {

@@ -35,11 +35,13 @@ relicensing of all material in this repository.
 | `gcloud-direnv-setup` | `plugins/developer-workflow-skills/skills/gcloud-direnv-setup`<br>`skills/gcloud-direnv-setup` |
 | `generate-estimate-package` | `plugins/fde-estimation-skills/skills/generate-estimate-package` |
 | `generate-git-work-report` | `plugins/developer-workflow-skills/skills/generate-git-work-report` |
+| `grounded-paper-writing` | `plugins/research-workflow-skills/skills/grounded-paper-writing`<br>`skills/grounded-paper-writing` |
 | `houm-refactoring` | `plugins/houmy-skills/skills/houm-refactoring`<br>`skills/houm-refactoring` |
 | `houmlike-design` | `plugins/houmy-skills/skills/houmlike-design`<br>`skills/houmlike-design` |
 | `make-llm-wiki-raw` | `plugins/llm-wiki-skills/skills/make-llm-wiki-raw`<br>`skills/make-llm-wiki-raw` |
 | `model-quality-compare` | `plugins/research-workflow-skills/skills/model-quality-compare`<br>`skills/model-quality-compare` |
 | `notion-dashboard-builder` | `plugins/notion-workspace-skills/skills/notion-dashboard-builder`<br>`skills/notion-dashboard-builder` |
+| `paper-review` | `plugins/research-workflow-skills/skills/paper-review`<br>`skills/paper-review` |
 | `pr-creator` | `plugins/developer-workflow-skills/skills/pr-creator` |
 | `procedure-checklist` | `plugins/developer-workflow-skills/skills/procedure-checklist`<br>`skills/procedure-checklist` |
 | `product-context` | `plugins/product-context-skills/skills/product-context`<br>`skills/product-context` |
@@ -69,6 +71,25 @@ referenced autoresearch README states MIT without a separate root license file.
 - `visual-explainer`: MIT, copyright Nico Bailon. Its bundled Pele code is MIT
   and the Lucide icon notice is ISC. Preserve `LICENSE`, `kit/vendor/PELE-LICENSE`,
   and the pinned revision in `UPSTREAM.md` in both distributed copies.
+- `orchestra-ml-paper-writing`: MIT, copyright 2025 Claude AI Research Skills
+  Contributors (Orchestra Research), pinned in `UPSTREAM.md`. Preserve
+  `LICENSE`, `UPSTREAM.md`, and `UPSTREAM-FILES.json` in both distributed
+  copies.
+- `scholar-ml-paper-writing`: MIT, copyright 2026 Gaorui Zhang (claude-scholar),
+  adapting Orchestra Research's MIT skill. Preserve `LICENSE`,
+  `LICENSE-orchestra-research`, `UPSTREAM.md`, and `UPSTREAM-FILES.json` in both
+  distributed copies.
+- Conference LaTeX templates bundled in those two skills keep their own notices,
+  several of them LaTeX Project Public License terms; they are not relicensed
+  under MIT.
+- `grounded-paper-writing` copies two Orchestra Research references and adapts
+  claude-scholar guidance; its `NOTICE.md`, `LICENSE-orchestra-research`, and
+  `LICENSE-claude-scholar` record those notices beside the maintainer's MIT
+  grant.
+- `paper-review` copies no upstream file; its criteria restate guidance from
+  the three paper-writing skills, and its `NOTICE.md`,
+  `LICENSE-orchestra-research`, and `LICENSE-claude-scholar` record the
+  upstream notices beside the maintainer's MIT grant.
 - `model-quality-compare` evaluation data: GPQA dataset notices retain CC BY 4.0,
   distinct from GPQA's MIT code notice. Copied DiscoveryBench database material
   retains ODC-By notices. These benchmark data are not relicensed under MIT.

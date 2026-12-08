@@ -202,7 +202,7 @@ The updater logs to `$CODEX_HOME/log/marketplace-updates.log` and keeps one rota
 | **character-production-skills** | layered-character-production | Project MagicGirlSquad character continuity, layered rigs, costume damage, expressions, and playable review |
 | **developer-workflow-skills** | dual-track-tdd, dual-track-pr-creator, pr-creator, dual-track-checklist-verifier, procedure-checklist, setup-release-pipeline, deploy-check, webapp-testing, refactoring-resistant-tests, generate-git-work-report, docker-ram-checker, database-migrations, mcp-builder, prompt-optimizer, subagent-creator, debugging-retrospective, gcloud-direnv-setup | Evidence-driven product discovery, TDD delivery, track-aware PR docs, procedure checklists, release pipelines, deploy checks, Git-based execution histories, browser testing, refactoring-resistant testing, Docker memory checks, debugging postmortems, and more |
 | **analysis-skills** | analytique, building-decision-reports, building-health-evidence-reports, selecting-video-shorts | Critical analysis, evidence-backed business decision reports, scenario modeling, health statistics evidence packs, and context-preserving Shorts selection |
-| **research-workflow-skills** | model-quality-compare, experiment-loop, experiment-diagnosis | Controlled subscription model comparisons, reproducible experiment iteration and diagnosis |
+| **research-workflow-skills** | model-quality-compare, experiment-loop, experiment-diagnosis, orchestra-ml-paper-writing, scholar-ml-paper-writing, grounded-paper-writing, paper-review | Controlled subscription model comparisons, reproducible experiment iteration and diagnosis, and ML paper writing and review |
 | **security-skills** | web-security-checklist | Security review checklist and greppable diff review for Next.js, Supabase, Python, and Go apps |
 | **fde-estimation-skills** | capture-customer-outcomes, document-field-discovery, collect-as-built-evidence, define-estimation-policy, reconcile-scope-delta, generate-estimate-package | Interactive, evidence-backed FDE discovery, reviewed staffing, seniority, rate, scope, and effort reconciliation, budgetary estimates, and basis-of-estimate reports |
 | **writing-skills** | doc-coauthoring, internal-comms, skill-creator, system-prompt-creator, humanize-korean, explain-simply | Documentation workflows, internal comms, skill/prompt authoring, Korean AI-text humanizing, decoding jargon-heavy work summaries |
@@ -253,6 +253,33 @@ Read the [skill](skills/model-quality-compare/SKILL.md),
 [metric guide](skills/model-quality-compare/references/metrics.md), and
 [GPT 6.1/6.2 pilot evidence](plugins/research-workflow-skills/evals/model-quality-compare/EVALUATION.md).
 The pilot reached 100% for both models and cannot establish a general winner.
+
+## Paper writing
+
+`research-workflow-skills` includes three paper-writing skills with distinct
+names, so each can be invoked on its own: `$<name>` in Codex,
+`/research-workflow-skills:<name>` in Claude Code.
+
+| Skill | Source | Use it for |
+|---|---|---|
+| `orchestra-ml-paper-writing` | Orchestra Research `ml-paper-writing`, pinned at `773a529` | The original workflow: narrative, venue templates, citation verification, checklists |
+| `scholar-ml-paper-writing` | claude-scholar `ml-paper-writing` and `paper-miner`, pinned at `a37613c` | The claude-scholar workflow: claim ledger gate, literature research, and a global writing memory mined from papers |
+| `grounded-paper-writing` | Original, built on both | An optional per-paper writing brief, writing patterns anchored to exemplar passages, several introductions compared on one evidence ledger, structure chosen from intent and results, and a claim and citation check script |
+
+The two imported skills change only their names, frontmatter layout, and links
+to skills that are not bundled; `scholar-ml-paper-writing` also keeps its mined
+memory at `~/.local/share/scholar-ml-paper-writing/` so updates cannot erase
+it. Their `UPSTREAM.md` files list every change and the upstream MIT notices;
+bundled conference templates keep their own terms. Sources:
+[orchestra-ml-paper-writing](skills/orchestra-ml-paper-writing/UPSTREAM.md),
+[scholar-ml-paper-writing](skills/scholar-ml-paper-writing/UPSTREAM.md),
+[grounded-paper-writing](skills/grounded-paper-writing/SKILL.md).
+
+`paper-review` reviews a draft written with any of them, or by hand. It reads
+the paper through three lenses built from those skills (evidence, reader,
+referee) and reports ranked findings, each with a location, the evidence, and
+a fix the reviser can carry out, plus a number audit and a table of rival
+explanations. Source: [paper-review](skills/paper-review/SKILL.md).
 
 ## Licensing
 

@@ -18,6 +18,27 @@ https://github.com/nicobailon/visual-explainer at revision
   `UPSTREAM-FILES.json` alongside each distributed skill.
 
 
+## ML paper-writing skills (Orchestra Research and claude-scholar)
+
+`orchestra-ml-paper-writing` is imported from
+https://github.com/Orchestra-Research/AI-Research-SKILLs at revision
+`773a52944ba4747a18bd4ae9ade53fff041adcbc` (MIT, Copyright (c) 2025 Claude AI
+Research Skills Contributors). `scholar-ml-paper-writing` is imported from
+https://github.com/Galaxy-Dawn/claude-scholar at revision
+`a37613ce49bd3e1fafce05cd47ac804bc9d5d04f` (MIT, Copyright (c) 2026 Gaorui
+Zhang), which adapts the Orchestra Research skill.
+
+- The upstream MIT notices are reproduced unchanged in each skill's `LICENSE`
+  and `LICENSE-orchestra-research` files and in the
+  `research-workflow-skills` distribution. `grounded-paper-writing` carries both
+  notices for the material it copies or adapts, and `paper-review` carries
+  both for the guidance it restates.
+- Bundled conference LaTeX templates keep their own notices; `natbib.sty`,
+  `fancyhdr.sty`, and several `.bst` files are distributed under the LaTeX
+  Project Public License.
+- Local changes and file hashes are recorded in `UPSTREAM.md` and
+  `UPSTREAM-FILES.json` alongside each distributed skill.
+
 ## **BSD 2-Clause License**
 
 The following components are licensed under BSD 2-Clause License reproduced below:
