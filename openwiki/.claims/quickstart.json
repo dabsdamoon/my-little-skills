@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:53d1218a63a46b86596454d1147c0c868ffd2be8b2f8549021d31f5592d8ce3d",
+  "pageVersion": "sha256:80d1c39ff3257556827cb7f00153c990c840fa589df7e6f4d2e2feb778033f9d",
   "claims": [
     {
       "id": "claim_5ca8efaadf1944cab1cc36d73b5006bc",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
         }
       ]
     },
@@ -74,11 +74,11 @@
     },
     {
       "id": "claim_5f32879389934db0ae7d01afe3d53c78",
-      "statement": "visual-explainer is bundled in design-skills for Claude Code and Codex, and its upstream record pins v0.15.0 with original MIT notices.",
+      "statement": "visual-explainer is bundled in design-skills for Claude Code and Codex, and its upstream record pins v0.16.0 (plus two later commits) with original MIT and bundled library notices.",
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
         }
       ]
     },
@@ -88,7 +88,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
         }
       ]
     },
@@ -98,7 +98,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
         }
       ]
     },
@@ -108,7 +108,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
         }
       ]
     },
@@ -118,7 +118,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
         }
       ]
     },
@@ -128,7 +128,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
         }
       ]
     },
@@ -138,7 +138,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
         }
       ]
     },
@@ -148,7 +148,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
         }
       ]
     },
@@ -158,7 +158,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
         }
       ]
     },
@@ -168,7 +168,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
         },
         {
           "resource": "repo://skills/model-quality-compare/SKILL.md",
@@ -185,10 +185,20 @@
           "version": "repo-file-v1:sha256:67d5b8f656b028062309a69616c8909e1a730228cc700c2a7a77bce943d1e9fd"
         }
       ]
+    },
+    {
+      "id": "claim_f32e8415cc4b4d48b01bda169f5c3123",
+      "statement": "skills/claude-api stays in the tree for upstream syncs but is not published as a plugin, because plugin names starting with claude- are reserved for Anthropic.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-17T04:13:38.900Z"
+    "at": "2026-12-17T04:26:55.187Z"
   }
 }

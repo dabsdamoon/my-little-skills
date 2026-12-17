@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "product": "my-little-skills-product-context",
-  "snapshot": "061867454dc0a5b3d24184d063590857ad0ffc0e31a46f0c502f5c609b1c0bb6",
+  "snapshot": "4a0bd92c909d21a57faaafa8b24cf9d0c31d16f2172a835660e4c31844aa231d",
   "files": {
-    "README.md": "70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13",
+    "README.md": "bbe44a1a190078a1417608ada8f8a7583adecf03c7fc52bb42c1edb45d64c3aa",
     "plugins/product-context-skills/README.md": "834a7904be591d7fca841def64fef563e50b0dad2b18820a7b3d0d0aa179613a",
     "skills/product-context/SKILL.md": "c1a17ca3d95e0f230f418048396bb4895639022863cb1105abc9442d475f3346",
     "skills/product-context/references/format.md": "f7be0fd4922c62b3a5af4edf6a2403fa2fea6049255826f612ec0beca3158ffa",
@@ -22,7 +22,7 @@
   },
   "questions": [],
   "actor": "agent:claude",
-  "note": "Updated quickstart for the model-quality-compare hard text suite and Astra 6.2/6.3 medium evaluation; reconfirmed stale README claims. No source or policy changes.",
-  "recorded_at": "2026-12-17T04:14:02.196405+00:00",
-  "git_head": "7e87dc961516fbefae93e1bbe08341e93a91fad3"
+  "note": "Refreshed quickstart for the upstream sync: visual-explainer pin now v0.16.0 plus two later commits, and added the claude-api non-publication and frontend-design adaptation notes. Reconfirmed the other stale README claims. No source or policy changes.",
+  "recorded_at": "2026-12-17T04:27:17.072555+00:00",
+  "git_head": "63282e1e25fd4273c0415ddf2755906a9878cf2a"
 }
