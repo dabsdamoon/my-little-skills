@@ -5,17 +5,21 @@ description: What my-little-skills provides and how the product-context wiki wor
 tags: [product, skills, product-context]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-17T04:10:12.806Z
+    at: 2026-12-17T04:13:38.900Z
 sources:
   - id: openwiki-source-e806ba82c1dc93b631154825
     resource: repo://plugins/product-context-skills/README.md
+  - id: openwiki-source-fd49ad29aac347a418f0fbc2
+    resource: repo://plugins/research-workflow-skills/evals/model-quality-compare/astra-hard-medium/EVALUATION.md
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-c87c4e30f5eeda8e37e46ef4
+    resource: repo://skills/model-quality-compare/SKILL.md
   - id: openwiki-source-f281d8132c7b47b7d987a87c
     resource: repo://skills/product-context/references/subscription-wiki.md
   - id: openwiki-source-901fc0d98522e338a3c22bbb
     resource: repo://skills/product-context/SKILL.md
-generated: { by: "claude-code", at: "2026-12-17T04:10:12.806Z" }
+generated: { by: "claude-code", at: "2026-12-17T04:13:38.900Z" }
 ---
 
 # Quickstart
@@ -39,6 +43,8 @@ my-little-skills is a curated Agent Skills and plugin marketplace for Codex/Open
 
 - `procedure-checklist` is listed in `developer-workflow-skills`. It saves agreed steps as a reusable Markdown checklist and records progress while preserving completed steps and result links.
 - `research-workflow-skills` includes `model-quality-compare`. Its default GPT pilot uses four CLI calls with 24 original text cases and objective grading, and never silently switches to API billing. The pilot reached 100% for both models and cannot establish a general winner.
+- When a pilot saturates, the bundled hard suite (`assets/hard-text-v1.json`) is run as a new experiment by adding `--suite <skill-dir>/assets/hard-text-v1.json` to `plan`. It has 24 cases (math, code tracing, simulation, logic, grounding and Korean) and a reproducible answer key computed by `scripts/build_hard_text_v1.py`.
+- The Astra 6.2/6.3 medium evaluation used it after the pilot hit the ceiling. An independent solver re-derived all 24 answers before any contestant call. In run 2 (three trials each) `gpt-6.2-astra` scored 70/72 and `gpt-6.3-astra` 64/72; 6.3 used about 30% fewer reasoning tokens. In run 1 one 6.3 trial is N/A because the host slept and the CLI process stalled. Both models gave the same wrong answer to one case (M2) that the key's independent implementations confirmed, and results show behavior at `medium` effort, not which model is better at matched compute.
 - An artifact workflow covers implementation, structure and research outcomes with independent starter copies, frozen executable checks and separate blinded review. Evidence is kept for an expanded low-effort evaluation and a fresh-session Terra/Sonnet comparison, which also supports exact Claude model IDs via Claude.ai subscription login.
 
 ## Paper writing and review

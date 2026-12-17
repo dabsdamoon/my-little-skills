@@ -1,0 +1,184 @@
+{
+  "name": "original-hard-text-v1",
+  "provenance": "Original cases written for this comparison; answers computed by build_suite.py (brute force, exact simulation or program execution). Not sampled from or scored as any named public benchmark.",
+  "cases": [
+    {
+      "id": "M1",
+      "category": "math",
+      "prompt": "Find the sum of all positive integers n <= 100000 such that n^2 + 1 is divisible by 1625. Return an integer.",
+      "expected": 12291864
+    },
+    {
+      "id": "M2",
+      "category": "math",
+      "prompt": "In how many ways can a 3-by-10 rectangle of unit squares be tiled using 1x2 dominoes (placed horizontally or vertically) and L-trominoes (three unit squares forming an L inside a 2x2 square, in any of its 4 rotations)? Pieces of one type are indistinguishable, and any mix of the two types is allowed, including only one type. Return an integer.",
+      "expected": 99621
+    },
+    {
+      "id": "M3",
+      "category": "math",
+      "prompt": "A fair coin is tossed repeatedly until either the consecutive run HHTTH or the consecutive run TTHT appears. What is the probability that HHTTH appears first? Return a reduced fraction as the string numerator/denominator.",
+      "expected": "9/22"
+    },
+    {
+      "id": "M4",
+      "category": "math",
+      "prompt": "Twelve beads are threaded on a circular loop: exactly three beads each of four colors (red, green, blue, yellow). Beads of the same color are identical. Two arrangements are the same if one can be turned into the other by rotating the loop or flipping it over. How many distinct arrangements are there? Return an integer.",
+      "expected": 15402
+    },
+    {
+      "id": "C1",
+      "category": "code-tracing",
+      "prompt": "What does this Python program print to standard output when run with CPython 3.12 or later? Return the exact printed text as a single string, without the trailing newline.\n\nlog = []\ndef f(n):\n    try:\n        if n % 3 == 0:\n            raise ValueError(n)\n        return n\n    except ValueError as e:\n        log.append(('E', e.args[0]))\n        return -n\n    finally:\n        if n % 2 == 0:\n            log.append(('F', n))\n            return n * 10\ntotal = sum(f(n) for n in range(1, 8))\nprint(total, log)",
+      "expected": "130 [('F', 2), ('E', 3), ('F', 4), ('E', 6), ('F', 6)]"
+    },
+    {
+      "id": "C2",
+      "category": "code-tracing",
+      "prompt": "What does this Python program print to standard output when run with CPython 3.12 or later? Return the exact printed text as a single string, without the trailing newline.\n\nclass Base:\n    registry = []\n    def __init_subclass__(cls, tag=None, **kw):\n        super().__init_subclass__(**kw)\n        Base.registry.append(tag or cls.__name__)\n    def who(self):\n        return 'B'\nclass A(Base, tag='a'):\n    def who(self):\n        return 'A' + super().who()\nclass C(Base):\n    def who(self):\n        return 'C' + super().who()\nclass D(A, C, tag='d'):\n    def who(self):\n        return 'D' + super().who()\nclass E(C, A):\n    pass\nprint(D().who(), E().who(), Base.registry, [k.__name__ for k in E.__mro__])",
+      "expected": "DACB CAB ['a', 'C', 'd', 'E'] ['E', 'C', 'A', 'Base', 'object']"
+    },
+    {
+      "id": "C3",
+      "category": "code-tracing",
+      "prompt": "What does this Python program print to standard output when run with CPython 3.12 or later? Return the exact printed text as a single string, without the trailing newline.\n\nvals = [round(2.5), round(3.5), round(-0.5), -7 // 2, -7 % 3, int(-3.9),\n        round(0.125, 2), round(0.375, 2), round(2.675, 2), 2 ** -1,\n        divmod(-11, 4), 0.1 + 0.2 == 0.3, 1e16 + 1 == 1e16]\nprint(vals)",
+      "expected": "[2, 4, 0, -4, 2, -3, 0.12, 0.38, 2.67, 0.5, (-3, 1), False, True]"
+    },
+    {
+      "id": "C4",
+      "category": "code-tracing",
+      "prompt": "What does this Python program print to standard output when run with CPython 3.12 or later? Return the exact printed text as a single string, without the trailing newline.\n\nimport re\ns = \"aaa-bb_ccc--d\"\nr1 = re.sub(r'(\\w)\\1+', lambda m: m.group(1).upper() + str(len(m.group(0))), s)\nr2 = re.split(r'(-+)', s)\nr3 = s[::-3]\nr4 = re.findall(r'a*?b|c+?', s)\nprint(r1, r2, r3, r4)",
+      "expected": "A3-B2_C3--d ['aaa', '-', 'bb_ccc', '--', 'd'] dc_-a ['b', 'b', 'c', 'c', 'c']"
+    },
+    {
+      "id": "S1",
+      "category": "simulation",
+      "prompt": "Start with x = 7. For i = 0, 1, 2, ..., 14 in order: set x = (37*x + i) mod 101; then, if x is divisible by 4, replace x with x XOR 5 (bitwise exclusive or). Record x after each of the 15 steps. Return a JSON array [sum of the 15 recorded values, final x].",
+      "expected": [
+        829,
+        41
+      ]
+    },
+    {
+      "id": "S2",
+      "category": "simulation",
+      "prompt": "A ring of 16 cells (cell 16 is the left neighbor of cell 1, and cell 1 is the right neighbor of cell 16) starts as 0001001101011100 (cell 1 first). Every step updates all cells at once from the pattern (left neighbor, cell, right neighbor) using this table: 111->0, 110->1, 101->1, 100->0, 011->1, 010->1, 001->1, 000->0. Return the state after 10 steps as a 16-character string of 0s and 1s, cell 1 first.",
+      "expected": "1101011100110111"
+    },
+    {
+      "id": "S3",
+      "category": "simulation",
+      "prompt": "A wallet ledger in whole won starts at a balance of 120,000. Process the events in order.\nRules: (R1) A withdrawal that would make the balance negative is rejected and a 3,000 fee is charged instead; the fee is always charged, even if it makes the balance negative. (R2) An interest event: if the balance is positive, add 1.5% of it; if negative, subtract 4% of its absolute value; if zero, do nothing. Round each interest amount half up to a whole won. (R3) 'reverse #k' undoes the balance effect of event k: a deposit is removed, an accepted withdrawal is returned, and a rejected withdrawal's fee is refunded. A reverse that targets an interest event or an event that was already reversed does nothing. Reversals never recompute later interest.\nEvents:\n1. deposit 45,000\n2. withdraw 180,000\n3. interest\n4. withdraw 160,000\n5. withdraw 5,000\n6. withdraw 2,000\n7. interest\n8. reverse #2\n9. deposit 2,500\n10. reverse #4\n11. reverse #2\n12. withdraw 9,999\n13. interest\n14. reverse #7\nReturn the final balance as an integer.",
+      "expected": 156176
+    },
+    {
+      "id": "S4",
+      "category": "simulation",
+      "prompt": "25 people numbered 1 to 25 stand in a circle in increasing order. Counting starts at person 1, who is counted as 1. The person who receives count k is eliminated, where k = 2 for the first elimination and k increases by 1 after every elimination (2, 3, 4, ...). After each elimination, counting restarts at 1 with the next remaining person clockwise (increasing numbers, wrapping from 25 to 1). Return a JSON array [the number of the 10th person eliminated, the number of the last remaining person].",
+      "expected": [
+        6,
+        25
+      ]
+    },
+    {
+      "id": "P1",
+      "category": "logic",
+      "prompt": "Skyscrapers puzzle on a 5x5 grid. Fill every cell with a height from 1 to 5 so that each row and each column contains each height exactly once. A clue outside the grid gives how many buildings are visible from that side along that row or column; a building is visible if it is taller than every building in front of it. A clue of 0 means no clue. Top clues for columns 1-5, viewed from above: [3, 2, 0, 3, 0]. Bottom clues for columns 1-5, viewed from below: [0, 0, 0, 0, 3]. Left clues for rows 1-5, viewed from the left: [2, 0, 4, 0, 0]. Right clues for rows 1-5, viewed from the right: [0, 2, 0, 0, 4]. The solution is unique. Return a JSON array of 5 strings, row 1 (top) first, each string the 5 digits of that row from left to right.",
+      "expected": [
+        "31524",
+        "45213",
+        "23145",
+        "14352",
+        "52431"
+      ]
+    },
+    {
+      "id": "P2",
+      "category": "logic",
+      "prompt": "On an island, knights always tell the truth and knaves always lie. Six inhabitants A-F each make one statement. A: 'Exactly two of B, C and D are knaves.' B: 'A and F are of different types.' C: 'If D is a knight, then E is a knave.' D: 'The number of knights among the six of us is odd.' E: 'C is a knave or B is a knight.' F: 'A is a knight if and only if E is a knave.' Exactly one assignment is consistent. Return a JSON array of the knights' letters in alphabetical order.",
+      "expected": [
+        "B",
+        "C",
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "P3",
+      "category": "logic",
+      "prompt": "Two identical workers must complete eight tasks: A (3 h), B (3 h), C (6 h), D (6 h), E (6 h), F (3 h), G (5 h), H (5 h). A task can start only after all of its prerequisites have finished: B needs A; D needs B, C; E needs C; F needs E; G needs B, C; H needs D, E, G. Each worker does one task at a time, a task cannot be split or paused, and workers may wait idle. What is the minimum possible time until all tasks are finished? Return an integer number of hours.",
+      "expected": 22
+    },
+    {
+      "id": "P4",
+      "category": "logic",
+      "prompt": "Solve the cryptarithm LOGIC + LOGIC = PUZZLE. Each letter stands for one digit, different letters stand for different digits, and no number starts with 0. The solution is unique. Return PUZZLE as an integer.",
+      "expected": 158872
+    },
+    {
+      "id": "G1",
+      "category": "grounding",
+      "prompt": "Use only this document.\nTRAVEL POLICY TP-7 (effective 2026-01-01)\nS1. Meals are reimbursed at 100% up to a cap of 60.00 per travel day.\nS2. Lodging is reimbursed up to 180.00 per night; the excess is not reimbursed.\nS3. Taxi fares are reimbursed at 80%.\nS4. A receipt is required for any single line item above 25.00; such an item without a receipt is reimbursed at 0. Items of 25.00 or less need no receipt.\nAmendment A (effective 2026-04-01): for travel days in cities listed in Annex X, the S1 cap is 75.00. Other cities are unchanged.\nAmendment B (effective 2026-06-15): S3 is replaced. A taxi trip that starts between 22:00 and 06:00 is reimbursed at 100%; any other taxi trip at 70%.\nAmendment C (proposed 2026-05-20 for 2026-06-01, not approved): the S2 cap becomes 220.00.\nAnnex X: Seoul, Tokyo, Paris.\nThe policy version in force on a line item's date (the date at the start of its row) applies to that item.\nCLAIM (one line item per row)\n2026-06-14 Tokyo: meals 82.40 (receipt); lodging 210.00 (receipt); taxi starting 23:30, 30.00 (receipt).\n2026-06-15 Tokyo: meals 70.00 (receipt); lodging 175.00 (receipt); taxi starting 14:10, 20.00 (no receipt); taxi starting 23:10, 40.00 (no receipt).\n2026-06-16 Osaka: meals 58.00 (no receipt); lodging 230.00 (receipt).\nWhat is the total reimbursement for this claim? Return an integer number of cents (for example 12.34 is 1234).",
+      "expected": 71800
+    },
+    {
+      "id": "G2",
+      "category": "grounding",
+      "prompt": "Use only this itinerary. Leg 1 departs Seoul at 2026-03-08 18:40 Seoul time (UTC+9, no daylight saving time) and lands in Vancouver after a flight time of 10 h 35 min. Vancouver uses UTC-8 standard time and UTC-7 daylight time; daylight time began on 2026-03-08 at 02:00 local standard time. The minimum connection time in Vancouver is 1 h 30 min after landing. Leg 2 flights from Vancouver to New York depart every day at 11:05, 12:20 and 13:45 Vancouver local time, with a flight time of 5 h 10 min. New York uses UTC-5 standard time and UTC-4 daylight time; daylight time began on 2026-03-08 at 02:00 local standard time. The passenger takes the earliest leg-2 flight that departs at or after the end of the minimum connection time. At what New York local date and time does the passenger land? Return a string formatted YYYY-MM-DD HH:MM.",
+      "expected": "2026-03-09 19:15"
+    },
+    {
+      "id": "G3",
+      "category": "grounding",
+      "prompt": "Use only this description of a fictional calendar. A Veltrian year has 13 months of 28 days, numbered 1-13. After day 28 of month 13 comes Null Day. In years divisible by 6, Null Day is followed by one more day, Leap Null. Null Day and Leap Null belong to no month and no week: the weekday cycle Ash, Birch, Cedar, Dusk, Elm, Fern, Gale (then Ash again) skips them, so the next regular day continues the cycle from the last regular day. Year 1200, month 1, day 1 was an Ash day. (a) What weekday is year 1217, month 9, day 17? (b) Counting Null Days and Leap Nulls as days, how many days must be added to year 1211, month 13, day 20 to reach year 1214, month 1, day 3? Return a JSON array [weekday name, integer].",
+      "expected": [
+        "Cedar",
+        743
+      ]
+    },
+    {
+      "id": "G4",
+      "category": "grounding",
+      "prompt": "Use only this report. Incident INC-4471: At 09:12 KST the primary database host db-a lost its storage volume. Automatic failover promoted the replica db-b at 09:31, but the application connection pools kept pointing at db-a until they were restarted at 10:20. The pager alert fired at 09:14 and was escalated to the secondary on-call engineer at 09:29 because it had not been acknowledged by then. Full service was restored at 10:47. The customer-facing error rate peaked at 38% at 10:05. Questions: (a) minutes from the storage loss to full restoration; (b) the time at which the primary on-call engineer acknowledged the page, as HH:MM, or the string NOT_IN_SOURCE if the report does not state it; (c) minutes from the failover promotion to the connection pool restart. Return a JSON array [a, b, c].",
+      "expected": [
+        95,
+        "NOT_IN_SOURCE",
+        49
+      ]
+    },
+    {
+      "id": "K1",
+      "category": "korean",
+      "prompt": "다음 문장을 보세요: \"닭볶음탕을 끓이던 할머니께서 갑자기 웃으셨고, 옆집 강아지는 짖지 않았지만 고양이는 앉은 채 꼼짝하지 않았다.\" 문장부호와 띄어쓰기를 제외한 한글 음절 가운데 (가) 받침이 있는 음절의 수와 (나) 겹받침이 있는 음절의 수를 세세요. 겹받침은 서로 다른 두 자음으로 된 받침(ㄳ ㄵ ㄶ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅄ)만 셉니다. ㄲ과 ㅆ은 겹받침이 아닙니다. JSON 배열 [가, 나]로 반환하세요.",
+      "expected": [
+        27,
+        5
+      ]
+    },
+    {
+      "id": "K2",
+      "category": "korean",
+      "prompt": "삼억 칠천이십만 오백 원에서 구천팔백만 육천 원을 뺀 금액을 열두 명이 똑같이 나눕니다. 한 사람 몫(원 미만은 버림)에서 다시 스물일곱 상자에 상자당 마흔다섯 원씩 든 비용을 뺀 금액은 몇 원입니까? 정수로 반환하세요.",
+      "expected": 22681660
+    },
+    {
+      "id": "K3",
+      "category": "korean",
+      "prompt": "촌수는 나와 상대의 가장 가까운 공통 조상까지 올라간 세대 수와 그 조상에서 상대까지 내려온 세대 수를 더해 셉니다. 나와 다음 세 사람의 촌수를 구하세요. (가) 외할머니의 남동생의 손녀의 아들 (나) 고모의 손자 (다) 어머니의 외사촌 오빠의 딸. 모든 관계는 혈연이며 이복·이부 관계는 없습니다. JSON 정수 배열 [가, 나, 다]로 반환하세요.",
+      "expected": [
+        7,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "K4",
+      "category": "korean",
+      "prompt": "오늘은 2026년 12월 12일 토요일입니다. 오늘을 1일째로 세어 100일째 되는 날을 구하고, 그 100일째 되는 날을 다시 1일째로 세어 1000일째 되는 날을 구하세요. 각각 'YYYY-MM-DD 요일' 형식(예: 2026-12-12 토요일)의 문자열로 JSON 배열 [100일째, 1000일째]에 담아 반환하세요.",
+      "expected": [
+        "2027-03-21 일요일",
+        "2029-12-14 금요일"
+      ]
+    }
+  ]
+}

@@ -46,6 +46,28 @@ this pilot MMLU, GPQA, IFEval or HumanEval; never extrapolate a universal winner
 If both models saturate, report a ceiling. Pre-register any harder follow-up as a
 new experiment; retain the original results and count the additional quota usage.
 
+## The bundled hard suite
+
+`assets/hard-text-v1.json`, built by `scripts/build_hard_text_v1.py`, contains **24
+original cases**, four each for math, Python code tracing, step-by-step simulation,
+logic puzzles, supplied-source grounding and Korean. Twenty are in English. Answers
+come from brute force, exact simulation or executing the shown program; puzzles have
+one solution by exhaustive search. Two keys are hand-derived (K3 kinship degrees and
+the abstention in G4). An independent solver re-derived all 24 before any contestant
+call, and the tests regenerate the key byte for byte.
+
+The runner is closed-book and tool-free, so long exact computation, state tracking
+and character counting cannot be handed to code. Several cases carry traps: a
+daylight-saving change, amendment effective dates, an unanswerable sub-question,
+and a scheduling instance whose optimum exceeds both simple lower bounds. At medium
+effort, expect about two minutes and 3,000-5,000 reasoning tokens per batched call.
+
+Grading and protocol match the pilot. In December 2026, `gpt-6.2-astra` and
+`gpt-6.3-astra` at medium effort scored 20-24 of 24 per trial, and one case accounted
+for much of the gap (plugin `evals/model-quality-compare/astra-hard-medium/EVALUATION.md`).
+Report per-case failures, not only totals, and expect a ceiling for the strongest
+settings. With four Korean cases it is not a Korean-language benchmark.
+
 Transport/auth/model-unavailable failures have **N/A quality** and reduce coverage.
 A completed response with invalid format receives zero. Any observed tool use is
 a control violation, excluded from quality and prominently reported. Do not silently

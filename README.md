@@ -253,6 +253,10 @@ Read the [skill](skills/model-quality-compare/SKILL.md),
 [metric guide](skills/model-quality-compare/references/metrics.md), and
 [GPT 6.1/6.2 pilot evidence](plugins/research-workflow-skills/evals/model-quality-compare/EVALUATION.md).
 The pilot reached 100% for both models and cannot establish a general winner.
+When a pilot saturates, the bundled 24-case hard suite (math, code tracing,
+simulation, logic, grounding and Korean, with a reproducible answer key) gives a
+harder text comparison; see the
+[Astra 6.2/6.3 medium evaluation](plugins/research-workflow-skills/evals/model-quality-compare/astra-hard-medium/EVALUATION.md).
 
 ## Paper writing
 

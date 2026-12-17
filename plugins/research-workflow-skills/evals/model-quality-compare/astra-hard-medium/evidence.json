@@ -1,0 +1,420 @@
+{
+  "kind": "codex-subscription-text-comparison",
+  "models": [
+    "gpt-6.2-astra",
+    "gpt-6.3-astra"
+  ],
+  "auth": "ChatGPT subscription login (a second Codex home); no API billing",
+  "experiments": [
+    {
+      "label": "bundled text pilot",
+      "suite": "original-general-text-pilot-v1",
+      "created_utc": "2026-12-12T02:08:05.642137+00:00",
+      "effort": "medium",
+      "trials": 2,
+      "schedule": [
+        "gpt-6.2-astra#1",
+        "gpt-6.3-astra#1",
+        "gpt-6.3-astra#2",
+        "gpt-6.2-astra#2"
+      ],
+      "frozen_hashes": {
+        "suite.json": "aa1d0f1ec7122308866933e024a0163c84af3e11201bd3952143f82c5a3dfe29",
+        "prompt.txt": "6f7f82a533cc6a5c36fd1481837c3ee961cef5f79902e2f2a7cb8d81311eaa80",
+        "instructions.txt": "ebd8bbb0cb7650a7126624240768ed08f5d0e53e6ac80609ccbe4d89c4a3e440"
+      },
+      "cli_version": "codex-cli 0.177.3",
+      "runs": [
+        {
+          "index": 1,
+          "model": "gpt-6.2-astra",
+          "trial": 1,
+          "status": "completed",
+          "wall_seconds": 12.4,
+          "usage": {
+            "input_tokens": 7159,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 366,
+            "reasoning_output_tokens": 158
+          },
+          "answer_sha256": "87d2b3364cc96bc46aee7139f0b65b7bae976b24f0d8117a1a48944e514744a3",
+          "correct": 24,
+          "failed": []
+        },
+        {
+          "index": 2,
+          "model": "gpt-6.3-astra",
+          "trial": 1,
+          "status": "completed",
+          "wall_seconds": 10.067,
+          "usage": {
+            "input_tokens": 7163,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 289,
+            "reasoning_output_tokens": 81
+          },
+          "answer_sha256": "87d2b3364cc96bc46aee7139f0b65b7bae976b24f0d8117a1a48944e514744a3",
+          "correct": 24,
+          "failed": []
+        },
+        {
+          "index": 3,
+          "model": "gpt-6.3-astra",
+          "trial": 2,
+          "status": "completed",
+          "wall_seconds": 10.49,
+          "usage": {
+            "input_tokens": 7163,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 296,
+            "reasoning_output_tokens": 88
+          },
+          "answer_sha256": "87d2b3364cc96bc46aee7139f0b65b7bae976b24f0d8117a1a48944e514744a3",
+          "correct": 24,
+          "failed": []
+        },
+        {
+          "index": 4,
+          "model": "gpt-6.2-astra",
+          "trial": 2,
+          "status": "completed",
+          "wall_seconds": 11.488,
+          "usage": {
+            "input_tokens": 7163,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 355,
+            "reasoning_output_tokens": 147
+          },
+          "answer_sha256": "87d2b3364cc96bc46aee7139f0b65b7bae976b24f0d8117a1a48944e514744a3",
+          "correct": 24,
+          "failed": []
+        }
+      ]
+    },
+    {
+      "label": "hard suite, run 1",
+      "suite": "original-hard-text-v1",
+      "created_utc": "2026-12-12T04:09:17.783372+00:00",
+      "effort": "medium",
+      "trials": 2,
+      "schedule": [
+        "gpt-6.2-astra#1",
+        "gpt-6.3-astra#1",
+        "gpt-6.3-astra#2",
+        "gpt-6.2-astra#2"
+      ],
+      "frozen_hashes": {
+        "suite.json": "adb0c27addca54a9ea00e793a3c14da82bdb88150c58e3e48773f5aabd6b6910",
+        "prompt.txt": "97f244b9f51f441ad71433c76be97d7d197470179f053526733d4a8c9732addc",
+        "instructions.txt": "ebd8bbb0cb7650a7126624240768ed08f5d0e53e6ac80609ccbe4d89c4a3e440"
+      },
+      "cli_version": "codex-cli 0.177.3",
+      "runs": [
+        {
+          "index": 1,
+          "model": "gpt-6.2-astra",
+          "trial": 1,
+          "status": "completed",
+          "wall_seconds": 122.566,
+          "usage": {
+            "input_tokens": 9494,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 4437,
+            "reasoning_output_tokens": 4083
+          },
+          "answer_sha256": "8737b29bd877620e24063eb36c09213f3625bc186277dec931934edc9e809b99",
+          "correct": 24,
+          "failed": []
+        },
+        {
+          "index": 2,
+          "model": "gpt-6.3-astra",
+          "trial": 1,
+          "status": "completed",
+          "wall_seconds": 104.064,
+          "usage": {
+            "input_tokens": 9492,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3097,
+            "reasoning_output_tokens": 2743
+          },
+          "answer_sha256": "c3192e0f34c220e0f4b019fb848c842e5357e8ff4b22a44a8b488a6a5a207d02",
+          "correct": 22,
+          "failed": [
+            {
+              "id": "S2",
+              "expected": "1101011100110111",
+              "actual": "1101011100011000"
+            },
+            {
+              "id": "K1",
+              "expected": [
+                27,
+                5
+              ],
+              "actual": [
+                26,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "model": "gpt-6.3-astra",
+          "trial": 2,
+          "status": "unavailable",
+          "wall_seconds": 213.676,
+          "usage": null,
+          "note": "host slept mid-call; process stalled and was terminated; quality N/A"
+        },
+        {
+          "index": 4,
+          "model": "gpt-6.2-astra",
+          "trial": 2,
+          "status": "completed",
+          "wall_seconds": 113.742,
+          "usage": {
+            "input_tokens": 9496,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 4075,
+            "reasoning_output_tokens": 3637
+          },
+          "answer_sha256": "a2c0b2326643f25ac6d0f374078a8e841f72b5042276c34823907aaf6b130c60",
+          "correct": 23,
+          "failed": [
+            {
+              "id": "M2",
+              "expected": 99621,
+              "actual": 57995
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "hard suite, run 2",
+      "suite": "original-hard-text-v1",
+      "created_utc": "2026-12-12T04:35:13.573774+00:00",
+      "effort": "medium",
+      "trials": 3,
+      "schedule": [
+        "gpt-6.2-astra#1",
+        "gpt-6.3-astra#1",
+        "gpt-6.3-astra#2",
+        "gpt-6.2-astra#2",
+        "gpt-6.2-astra#3",
+        "gpt-6.3-astra#3"
+      ],
+      "frozen_hashes": {
+        "suite.json": "adb0c27addca54a9ea00e793a3c14da82bdb88150c58e3e48773f5aabd6b6910",
+        "prompt.txt": "97f244b9f51f441ad71433c76be97d7d197470179f053526733d4a8c9732addc",
+        "instructions.txt": "ebd8bbb0cb7650a7126624240768ed08f5d0e53e6ac80609ccbe4d89c4a3e440"
+      },
+      "cli_version": "codex-cli 0.177.3",
+      "runs": [
+        {
+          "index": 1,
+          "model": "gpt-6.2-astra",
+          "trial": 1,
+          "status": "completed",
+          "wall_seconds": 133.835,
+          "usage": {
+            "input_tokens": 9496,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5054,
+            "reasoning_output_tokens": 4616
+          },
+          "answer_sha256": "4f6e1ed1183e497fb7f104f960ca2a69cc5f278da053369924414b07a6cebc04",
+          "correct": 24,
+          "failed": []
+        },
+        {
+          "index": 2,
+          "model": "gpt-6.3-astra",
+          "trial": 1,
+          "status": "completed",
+          "wall_seconds": 91.09,
+          "usage": {
+            "input_tokens": 9492,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3034,
+            "reasoning_output_tokens": 2680
+          },
+          "answer_sha256": "39f436bb33d077f312494d483e326fd3fdcc549112b960140702f9257e7141a8",
+          "correct": 20,
+          "failed": [
+            {
+              "id": "M2",
+              "expected": 99621,
+              "actual": 57995
+            },
+            {
+              "id": "M3",
+              "expected": "9/22",
+              "actual": "1/2"
+            },
+            {
+              "id": "P1",
+              "expected": [
+                "31524",
+                "45213",
+                "23145",
+                "14352",
+                "52431"
+              ],
+              "actual": [
+                "21534",
+                "45213",
+                "12345",
+                "34152",
+                "53421"
+              ]
+            },
+            {
+              "id": "K1",
+              "expected": [
+                27,
+                5
+              ],
+              "actual": [
+                26,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "model": "gpt-6.3-astra",
+          "trial": 2,
+          "status": "completed",
+          "wall_seconds": 124.171,
+          "usage": {
+            "input_tokens": 9496,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3591,
+            "reasoning_output_tokens": 3241
+          },
+          "answer_sha256": "af46e00f1148bc92d66dc41cfbde16b9994f5ce2b727c9a5e4cdb7e5e72a4123",
+          "correct": 21,
+          "failed": [
+            {
+              "id": "S2",
+              "expected": "1101011100110111",
+              "actual": "1110011100110111"
+            },
+            {
+              "id": "P2",
+              "expected": [
+                "B",
+                "C",
+                "E",
+                "F"
+              ],
+              "actual": [
+                "C",
+                "D"
+              ]
+            },
+            {
+              "id": "K1",
+              "expected": [
+                27,
+                5
+              ],
+              "actual": [
+                26,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "model": "gpt-6.2-astra",
+          "trial": 2,
+          "status": "completed",
+          "wall_seconds": 108.731,
+          "usage": {
+            "input_tokens": 9492,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 4147,
+            "reasoning_output_tokens": 3793
+          },
+          "answer_sha256": "8737b29bd877620e24063eb36c09213f3625bc186277dec931934edc9e809b99",
+          "correct": 24,
+          "failed": []
+        },
+        {
+          "index": 5,
+          "model": "gpt-6.2-astra",
+          "trial": 3,
+          "status": "completed",
+          "wall_seconds": 132.043,
+          "usage": {
+            "input_tokens": 9490,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 4795,
+            "reasoning_output_tokens": 4441
+          },
+          "answer_sha256": "06c4d362b964c3b6518f4b515e753480ef76122f73ed1c24243e5f371866deb8",
+          "correct": 22,
+          "failed": [
+            {
+              "id": "M2",
+              "expected": 99621,
+              "actual": 57995
+            },
+            {
+              "id": "S2",
+              "expected": "1101011100110111",
+              "actual": "1100011100111011"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "model": "gpt-6.3-astra",
+          "trial": 3,
+          "status": "completed",
+          "wall_seconds": 120.238,
+          "usage": {
+            "input_tokens": 9494,
+            "cached_input_tokens": 3328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3615,
+            "reasoning_output_tokens": 3261
+          },
+          "answer_sha256": "c234cb3f83fe6603d5306712fafcea8559875532f33eec91f20d944492873c68",
+          "correct": 23,
+          "failed": [
+            {
+              "id": "K1",
+              "expected": [
+                27,
+                5
+              ],
+              "actual": [
+                26,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
