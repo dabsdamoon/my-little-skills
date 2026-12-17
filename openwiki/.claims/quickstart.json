@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7357492fcc6587cca4d4ae5167d4658ef9e1c73775b4a21cc1e3348461832fc6",
+  "pageVersion": "sha256:53d1218a63a46b86596454d1147c0c868ffd2be8b2f8549021d31f5592d8ce3d",
   "claims": [
     {
       "id": "claim_5ca8efaadf1944cab1cc36d73b5006bc",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
         }
       ]
     },
@@ -78,7 +78,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
         }
       ]
     },
@@ -88,7 +88,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
         }
       ]
     },
@@ -98,7 +98,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
         }
       ]
     },
@@ -108,7 +108,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
         }
       ]
     },
@@ -118,7 +118,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
         }
       ]
     },
@@ -128,7 +128,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
         }
       ]
     },
@@ -138,7 +138,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
         }
       ]
     },
@@ -148,7 +148,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
         }
       ]
     },
@@ -158,13 +158,37 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+        }
+      ]
+    },
+    {
+      "id": "claim_5318b225a4cc43398f7ded9804891ccc",
+      "statement": "When a pilot saturates, the bundled hard suite assets/hard-text-v1.json is run as a new experiment by adding --suite to plan; it has 24 cases with a reproducible answer key computed by scripts/build_hard_text_v1.py.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:70920e51e3119b83294538649f5558c65df4cf65154f88428230b3eae3fa6f13"
+        },
+        {
+          "resource": "repo://skills/model-quality-compare/SKILL.md",
+          "version": "repo-file-v1:sha256:afbd40bb668b077b4425e803e0f3984086744b1e9e45c023ce537c0e17a25a91"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fac2f311a0d41ddb0bbef16af12428f",
+      "statement": "In the Astra 6.2/6.3 medium evaluation run 2 with three trials each, gpt-6.2-astra scored 70/72 and gpt-6.3-astra 64/72, and an independent solver re-derived all 24 answers before any contestant call.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/research-workflow-skills/evals/model-quality-compare/astra-hard-medium/EVALUATION.md",
+          "version": "repo-file-v1:sha256:67d5b8f656b028062309a69616c8909e1a730228cc700c2a7a77bce943d1e9fd"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-17T04:10:12.806Z"
+    "at": "2026-12-17T04:13:38.900Z"
   }
 }
