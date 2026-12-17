@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grounded Paper Writing"
+  short_description: "Brief-driven, evidence-checked paper drafting"
+  default_prompt: "Use $grounded-paper-writing to draft this paper from its evidence ledger, compare introduction variants, and verify claims and citations."

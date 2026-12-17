@@ -1,0 +1,4 @@
+interface:
+  display_name: "ML Paper Writing (claude-scholar)"
+  short_description: "claude-scholar paper workflow with paper-miner memory"
+  default_prompt: "Use $scholar-ml-paper-writing to draft this ML paper, applying the claim ledger gate and relevant paper-miner writing memory."

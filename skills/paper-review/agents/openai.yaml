@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Review"
+  short_description: "Evidence, reader, and referee review of a paper draft"
+  default_prompt: "Use $paper-review to review this paper draft against its evidence and report findings the author can act on."

@@ -1,7 +1,7 @@
 {
   "name": "research-workflow-skills",
-  "description": "Research workflows: controlled subscription model comparisons, autonomous experiment iteration, and evidence-based experiment diagnosis",
-  "version": "1.2.0",
+  "description": "Research workflows: controlled subscription model comparisons, autonomous experiment iteration, evidence-based experiment diagnosis, ML paper writing (Orchestra Research, claude-scholar, and evidence-grounded variants), and paper review",
+  "version": "1.3.0",
   "license": "MIT",
   "author": {
     "name": "dabsdamoon"

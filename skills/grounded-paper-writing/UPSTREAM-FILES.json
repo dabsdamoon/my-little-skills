@@ -1,0 +1,40 @@
+{
+  "files": {
+    "LICENSE-claude-scholar": {
+      "repository": "Galaxy-Dawn/claude-scholar",
+      "revision": "a37613ce49bd3e1fafce05cd47ac804bc9d5d04f",
+      "path": "LICENSE",
+      "sha256": "5a1e92b9b489ec750c774555a7840af3978bc574e1395f6796695ffc67a62bef"
+    },
+    "LICENSE-orchestra-research": {
+      "repository": "Orchestra-Research/AI-Research-SKILLs",
+      "revision": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+      "path": "LICENSE",
+      "sha256": "80b5899a9ab121a2d4aae63724f0c11defba7f23da487086932bb9abfb0f2a00"
+    },
+    "references/citation-workflow.md": {
+      "repository": "Orchestra-Research/AI-Research-SKILLs",
+      "revision": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+      "path": "20-ml-paper-writing/ml-paper-writing/references/citation-workflow.md",
+      "sha256": "067a3b02daa8b4d0f3238e64d34f471bb359b96e75ddce8fa962aaf5e431e7ed"
+    },
+    "references/writing-guide.md": {
+      "repository": "Orchestra-Research/AI-Research-SKILLs",
+      "revision": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+      "path": "20-ml-paper-writing/ml-paper-writing/references/writing-guide.md",
+      "sha256": "ed5ff6960a04bd385b6a28577a26428056e35920001b1916240a4eb563f54709"
+    }
+  },
+  "modified_locally": [],
+  "added_locally": [
+    "SKILL.md",
+    "LICENSE.txt",
+    "NOTICE.md",
+    "UPSTREAM-FILES.json",
+    "agents/openai.yaml",
+    "references/structure-selection.md",
+    "references/workspace-formats.md",
+    "scripts/check_manuscript.py",
+    "tests/test_check_manuscript.py"
+  ]
+}

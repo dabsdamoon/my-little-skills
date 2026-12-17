@@ -1,15 +1,15 @@
 {
   "name": "research-workflow-skills",
-  "description": "Research workflows: controlled subscription model comparisons, autonomous experiment iteration, and evidence-based experiment diagnosis",
-  "version": "1.2.0",
+  "description": "Research workflows: controlled subscription model comparisons, autonomous experiment iteration, evidence-based experiment diagnosis, ML paper writing (Orchestra Research, claude-scholar, and evidence-grounded variants), and paper review",
+  "version": "1.3.0",
   "license": "MIT",
   "author": {
     "name": "dabsdamoon"
   },
   "interface": {
     "displayName": "Research Workflow Skills",
-    "shortDescription": "Compare models and run reproducible experiments",
-    "longDescription": "Controlled subscription model comparisons, bounded experiment iteration, and evidence-based experiment diagnosis.",
+    "shortDescription": "Compare models, run experiments, write and review papers",
+    "longDescription": "Controlled subscription model comparisons, bounded experiment iteration, evidence-based experiment diagnosis, and three separately invocable ML paper-writing skills: the original Orchestra Research workflow, the claude-scholar workflow with paper-miner, and an evidence-grounded variant, plus a review skill that audits a draft against its evidence.",
     "developerName": "dabsdamoon",
     "category": "Developer Tools",
     "capabilities": [
@@ -19,7 +19,8 @@
     ],
     "defaultPrompt": [
       "Compare two available models on a small reproducible subscription pilot.",
-      "Diagnose the current experiment and recommend the next step."
+      "Diagnose the current experiment and recommend the next step.",
+      "Draft this paper's introduction from its evidence ledger and compare variants."
     ]
   }
 }

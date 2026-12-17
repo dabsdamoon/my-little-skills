@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5e7717d9218d26bfc68e1499422d056c5ad8b03ac84097364468b27630c0ea2d",
+  "pageVersion": "sha256:7357492fcc6587cca4d4ae5167d4658ef9e1c73775b4a21cc1e3348461832fc6",
   "claims": [
     {
       "id": "claim_5ca8efaadf1944cab1cc36d73b5006bc",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
+          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
+          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
         }
       ]
     },
@@ -78,7 +78,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
+          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
         }
       ]
     },
@@ -88,7 +88,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
+          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
         }
       ]
     },
@@ -98,7 +98,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
+          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
         }
       ]
     },
@@ -108,7 +108,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
+          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
         }
       ]
     },
@@ -118,13 +118,53 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702"
+          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+        }
+      ]
+    },
+    {
+      "id": "claim_503b147b15f74f2dae40242bd6187506",
+      "statement": "research-workflow-skills lists orchestra-ml-paper-writing, scholar-ml-paper-writing, grounded-paper-writing and paper-review, invoked as $<name> in Codex or /research-workflow-skills:<name> in Claude Code.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbb38d8f4584458a82e3ac3bfe3d98d3",
+      "statement": "orchestra-ml-paper-writing is imported from Orchestra Research ml-paper-writing pinned at 773a529, and scholar-ml-paper-writing from claude-scholar pinned at a37613c, which keeps its mined memory at ~/.local/share/scholar-ml-paper-writing/.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+        }
+      ]
+    },
+    {
+      "id": "claim_70907a77275b4d8781199dfe5414b626",
+      "statement": "grounded-paper-writing is an original skill built on both imported skills, adding a per-paper writing brief, exemplar-anchored patterns, introductions compared on one evidence ledger, and a claim and citation check script.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
+        }
+      ]
+    },
+    {
+      "id": "claim_ccfa52e470fa4833937a02b3d2a69d6a",
+      "statement": "paper-review reviews a draft through three lenses (evidence, reader, referee) and reports ranked findings with location, evidence and fix, plus a number audit and a table of rival explanations.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-05T10:03:15.983Z"
+    "at": "2026-12-17T04:10:12.806Z"
   }
 }

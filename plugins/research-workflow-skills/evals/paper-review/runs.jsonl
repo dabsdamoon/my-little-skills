@@ -1,0 +1,29 @@
+{"time": "2026-12-07T21:39:25", "role": "reviewer_control", "model": "fable", "tokens": 189286, "seconds": 1804, "note": "round 1, paper 1"}
+{"time": "2026-12-07T21:39:25", "role": "reviser", "model": "fable", "tokens": 224944, "seconds": 771, "note": "round 1, control arm"}
+{"time": "2026-12-07T21:39:25", "role": "reviewer", "model": "fable", "tokens": 211234, "seconds": 726, "note": "round 1, skill v0.1.0"}
+{"time": "2026-12-07T21:39:25", "role": "reviser", "model": "fable", "tokens": 220662, "seconds": 587, "note": "round 1, skill arm"}
+{"time": "2026-12-07T21:39:26", "role": "judge", "model": "fable", "tokens": 119742, "seconds": 317, "note": "round 1, judge A, 3 manuscripts"}
+{"time": "2026-12-07T21:39:26", "role": "judge", "model": "fable", "tokens": 128514, "seconds": 318, "note": "round 1, judge B, 3 manuscripts"}
+{"time": "2026-12-07T21:39:26", "role": "reviewer", "model": "fable", "tokens": 235345, "seconds": 943, "note": "round 2, skill v0.2.0"}
+{"time": "2026-12-07T21:39:26", "role": "reviser", "model": "fable", "tokens": 221587, "seconds": 711, "note": "round 2, skill arm"}
+{"time": "2026-12-07T21:39:26", "role": "judge", "model": "fable", "tokens": 139278, "seconds": 338, "note": "round 2, judge A, 4 manuscripts"}
+{"time": "2026-12-07T21:39:26", "role": "judge", "model": "fable", "tokens": 138142, "seconds": 341, "note": "round 2, judge B, 4 manuscripts"}
+{"time": "2026-12-07T21:39:26", "role": "reviewer", "model": "fable", "tokens": 0, "seconds": 0, "note": "held-out paper 2, skill v0.3.0; review complete, run stopped before it reported usage"}
+{"time": "2026-12-07T21:39:26", "role": "reviser", "model": "sonnet", "tokens": 0, "seconds": 0, "note": "held-out paper 2; stopped by the user before completion, output not used"}
+{"time": "2026-12-08T01:25:02", "role": "reviewer_control", "model": "sonnet", "tokens": 91635, "seconds": 131, "note": "round 3, fixture2 (held-out), run dir h2c"}
+{"time": "2026-12-08T01:27:27", "role": "reviser", "model": "sonnet", "tokens": 98842, "seconds": 141, "note": "round 3, fixture2, from control review h2c; 21 applied, 4 partly, 3 skipped"}
+{"time": "2026-12-08T01:30:21", "role": "reviewer", "model": "sonnet", "tokens": 164800, "seconds": 452, "note": "round 3, fixture2 (held-out), skill v0.3.0 (skill-v3), run dir h2s"}
+{"time": "2026-12-08T01:31:42", "role": "reviser", "model": "sonnet", "tokens": 168717, "seconds": 526, "note": "round 3, fixture2, from the Fable v0.3.0 review h1 (ceiling arm), run dir h1r; 14 applied, 3 partly, 0 skipped"}
+{"time": "2026-12-08T01:34:59", "role": "reviser", "model": "sonnet", "tokens": 134658, "seconds": 273, "note": "round 3, fixture2, from skill v0.3.0 review h2s; 12 applied, 0 partly, 1 skipped"}
+{"time": "2026-12-08T01:36:59", "role": "judge", "model": "sonnet", "tokens": 105072, "seconds": 112, "note": "round 3, fixture2, judge3b"}
+{"time": "2026-12-08T01:37:02", "role": "judge", "model": "sonnet", "tokens": 105200, "seconds": 115, "note": "round 3, fixture2, judge3"}
+{"time": "2026-12-08T10:14:03", "role": "reviewer", "model": "sonnet", "tokens": 171716, "seconds": 396, "note": "round 4, fixture2, skill v0.4.0 (skill-v4), run dir h3s"}
+{"time": "2026-12-08T10:21:40", "role": "reviser", "model": "sonnet", "tokens": 123108, "seconds": 410, "note": "round 4, fixture2, from skill v0.4.0 review h3s; 9 applied, 5 partly, 1 skipped; reproducibility rows not applied ('not review findings'), so not judged"}
+{"time": "2026-12-08T10:29:08", "role": "reviewer", "model": "sonnet", "tokens": 171610, "seconds": 442, "note": "round 4, fixture2, skill v0.4.1 (skill-v41), run dir h4s"}
+{"time": "2026-12-08T10:34:19", "role": "reviser", "model": "sonnet", "tokens": 146767, "seconds": 306, "note": "round 4, fixture2, from skill v0.4.1 review h4s; 11 applied, 2 partly, 0 skipped"}
+{"time": "2026-12-08T10:36:30", "role": "judge", "model": "sonnet", "tokens": 118453, "seconds": 122, "note": "round 4, fixture2, judge4b, 5 manuscripts"}
+{"time": "2026-12-08T10:36:45", "role": "judge", "model": "sonnet", "tokens": 123575, "seconds": 138, "note": "round 4, fixture2, judge4, 5 manuscripts"}
+{"time": "2026-12-08T14:53:20", "role": "reviewer", "model": "sonnet", "tokens": 142101, "seconds": 298, "note": "round 5, fixture2, skill v0.4.2 (skill-v42), run dir h5s"}
+{"time": "2026-12-08T14:58:56", "role": "reviser", "model": "sonnet", "tokens": 138779, "seconds": 329, "note": "round 5, fixture2, from skill v0.4.2 review h5s; 12 applied, 2 partly, 1 skipped"}
+{"time": "2026-12-08T15:00:25", "role": "judge", "model": "sonnet", "tokens": 98548, "seconds": 83, "note": "round 5, fixture2, judge5b, 4 manuscripts"}
+{"time": "2026-12-08T15:00:35", "role": "judge", "model": "sonnet", "tokens": 97527, "seconds": 93, "note": "round 5, fixture2, judge5, 4 manuscripts; read pages 1-10 of the two 12-page manuscripts"}

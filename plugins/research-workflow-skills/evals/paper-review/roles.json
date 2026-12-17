@@ -1,0 +1,13 @@
+{
+  "roles": {
+    "reviewer": {"model": "sonnet", "prompt": "prompts/reviewer.md", "runs": 1},
+    "reviewer_control": {"model": "sonnet", "prompt": "prompts/reviewer-control.md", "runs": 1},
+    "reviser": {"model": "sonnet", "prompt": "prompts/reviser.md", "runs": 1},
+    "judge": {"model": "sonnet", "prompt": "prompts/judge.md", "runs": 2}
+  },
+  "scripts": {
+    "harness": "scripts/harness.py"
+  },
+  "top_model": "opus",
+  "top_model_use": "The session that reads the tally and edits the skill. A reviewer run on the top model is a separate, optional ceiling check and is recorded as such in runs.jsonl."
+}
