@@ -43,6 +43,9 @@ Requires Python 3.10+, compatible `codex exec --help`, and `codex login status`
 reporting ChatGPT login. The bundled suite has 24 original text cases, four each
 for reasoning, knowledge, code comprehension, instructions, grounding and Korean.
 It is not MMLU, GPQA, IFEval or HumanEval; code generation and agents are unmeasured.
+If both models saturate it, run the bundled hard suite as a new experiment by adding
+`--suite <skill-dir>/assets/hard-text-v1.json` to `plan`; see
+[metrics.md](references/metrics.md#the-bundled-hard-suite).
 
 Use this skill's actual directory for `<skill-dir>`. Choose a new experiment path:
 
@@ -69,6 +72,8 @@ and system/managed context can remain. Never call this zero total context. See
 [native-hosts.md](references/native-hosts.md) for Claude's equivalent controls.
 
 Runs are sequential, alternating forward/reverse order (ABBA for two models).
+A host that sleeps mid-call stalls it; on macOS run `caffeinate -i python3 ... run`
+and keep the lid open (`caffeinate -i` does not prevent lid-close sleep).
 The budget counts contestant CLI launches; Codex may internally retry transport.
 Resume skips every recorded attempt, including failures; no automatic retries.
 Inspect interrupted attempts/stale `.run-lock` before clearing a lock. Intentional
