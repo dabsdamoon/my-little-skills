@@ -7,6 +7,7 @@ by Affaan Mustafa.
 - Upstream: https://github.com/affaan-m/everything-claude-code
 - Upstream path: `skills/database-migrations/SKILL.md`
 - Vendored from commit `0765f7a2ca2bd5df214d3aa7ba7e7ac19db8b189` (2026-09-27)
+- Synchronized with commit `bf100d562a6643406a67a0ec3c63a6b68058112f` (2026-12-15)
 - Upstream license: MIT. The upstream `LICENSE` text and copyright line are
   reproduced unchanged in `LICENSE.txt` next to this file.
 
@@ -67,3 +68,14 @@ Supabase/Postgres, GCP Cloud Run):
 
 Every API, command, flag, lock level, and version in `SKILL.md` was checked
 against the sources in its "Sources" section on 2026-10-26.
+
+## 2026-12-17 synchronization
+
+Upstream has since corrected its `ADD COLUMN` guidance (the `NOT NULL` failure,
+the `ACCESS EXCLUSIVE` lock, volatile defaults), matching corrections this fork
+already made. From that revision the fork takes the stricter column-rename
+gates: drain old-only writers before the backfill, copy the current value with
+`IS DISTINCT FROM`, verify full parity before switching reads, and keep dual
+writes through the rollback window. `examples/postgres-add-column.sql` and
+`examples/postgres-column-rename.sql` are copied from that revision unchanged.
+They were not run in this repository's checks, which have no PostgreSQL server.

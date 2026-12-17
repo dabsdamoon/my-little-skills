@@ -6,9 +6,9 @@ THE FOLLOWING SETS FORTH ATTRIBUTION NOTICES FOR THIRD PARTY SOFTWARE THAT MAY B
 
 ## visual-explainer, Pele, and Lucide
 
-`visual-explainer` v0.15.0 is imported from
+`visual-explainer` v0.16.0 (plus two later commits) is imported from
 https://github.com/nicobailon/visual-explainer at revision
-`9d5f880b7e8e0a9a80c890b8e1bb6918b68481ad`.
+`916b21212eac7ed002d00ef5dd12695099775521`.
 
 - Nico Bailon's MIT notice is reproduced unchanged at
   `skills/visual-explainer/LICENSE` and in the `design-skills` distribution.

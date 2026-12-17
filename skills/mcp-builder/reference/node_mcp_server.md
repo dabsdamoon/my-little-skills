@@ -1,12 +1,10 @@
 # Node/TypeScript MCP Server Implementation Guide
 
+> **This guide covers v1 of the TypeScript SDK (`@modelcontextprotocol/sdk`).** Use it only for projects that already depend on v1. For new servers, use the [v2 guide](./node_mcp_server_v2.md).
+
 ## Overview
 
-This document provides Node/TypeScript-specific best practices and examples for implementing MCP servers using the MCP TypeScript SDK v2 (`@modelcontextprotocol/server`), which implements spec revision 2026-07-28 and still serves 2025-era clients from the same code. It covers project structure, server setup, tool registration patterns, input validation with Zod, error handling, and complete working examples. Versions checked are in the table in SKILL.md.
-
-**Why v2:** v2 is the SDK's stable line. The v1 package (`@modelcontextprotocol/sdk`) lives on the `v1.x` branch and receives bug and security fixes for at least six months after the v2 release on 2026-07-27. Use v1 only to maintain an existing v1 server; migrate with the codemod and the upgrade guide (`https://ts.sdk.modelcontextprotocol.io/v2/migration/upgrade-to-v2`).
-
-**Requirements:** Node.js 20+, Zod 4.2+ (Zod 3 is not supported). The packages are ESM-first and also ship a CommonJS build.
+This document provides Node/TypeScript-specific best practices and examples for implementing MCP servers using the MCP TypeScript SDK. It covers project structure, server setup, tool registration patterns, input validation with Zod, error handling, and complete working examples.
 
 ---
 
@@ -14,11 +12,11 @@ This document provides Node/TypeScript-specific best practices and examples for 
 
 ### Key Imports
 ```typescript
-import { McpServer, ResourceTemplate, createMcpHandler } from "@modelcontextprotocol/server";
-import { serveStdio } from "@modelcontextprotocol/server/stdio";
-import { createMcpExpressApp } from "@modelcontextprotocol/express";
-import { toNodeHandler } from "@modelcontextprotocol/node";
-import * as z from "zod/v4";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import express from "express";
+import { z } from "zod";
 ```
 
 ### Server Initialization
@@ -36,14 +34,14 @@ server.registerTool(
   {
     title: "Tool Display Name",
     description: "What the tool does",
-    inputSchema: z.object({ param: z.string() }),
-    outputSchema: z.object({ result: z.string() })
+    inputSchema: { param: z.string() },
+    outputSchema: { result: z.string() }
   },
   async ({ param }) => {
     const output = { result: `Processed: ${param}` };
     return {
       content: [{ type: "text", text: JSON.stringify(output) }],
-      structuredContent: output // Validated against outputSchema before it leaves the server
+      structuredContent: output // Modern pattern for structured data
     };
   }
 );
@@ -53,23 +51,18 @@ server.registerTool(
 
 ## MCP TypeScript SDK
 
-The official MCP TypeScript SDK v2 is split into packages:
-- `@modelcontextprotocol/server` - `McpServer`, `createMcpHandler` (Streamable HTTP), and `serveStdio` (from the `./stdio` subpath)
-- `@modelcontextprotocol/client` - MCP clients
-- `@modelcontextprotocol/node`, `@modelcontextprotocol/express`, `@modelcontextprotocol/hono`, `@modelcontextprotocol/fastify` - optional thin HTTP adapters
+The official MCP TypeScript SDK provides:
+- `McpServer` class for server initialization
+- `registerTool` method for tool registration
+- Zod schema integration for runtime input validation
+- Type-safe tool handler implementations
 
-It provides:
-- `registerTool` / `registerResource` / `registerPrompt` for registration
-- Standard Schema validation (Zod 4, Valibot, ArkType) for tool inputs and outputs
-- Type-safe handler arguments inferred from the input schema
+**IMPORTANT - Use Modern APIs Only:**
+- **DO use**: `server.registerTool()`, `server.registerResource()`, `server.registerPrompt()`
+- **DO NOT use**: Old deprecated APIs such as `server.tool()`, `server.setRequestHandler(ListToolsRequestSchema, ...)`, or manual handler registration
+- The `register*` methods provide better type safety, automatic schema handling, and are the recommended approach
 
-**IMPORTANT - Use the v2 APIs:**
-- **DO use**: `server.registerTool()`, `server.registerResource()`, `server.registerPrompt()`, `createMcpHandler()`, `serveStdio()`
-- **DO NOT use**: `server.tool()`, `server.resource()`, `server.prompt()` (removed in v2), deep imports from `@modelcontextprotocol/sdk/...` (v1 package), or hand-wired `StreamableHTTPServerTransport` + `connect()` per request
-- Pass `inputSchema` as a schema object (`z.object({...})`); raw `{ field: z.string() }` shapes are deprecated
-
-**For complete SDK documentation, use WebFetch to load:**
-`https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md` and the guides at `https://ts.sdk.modelcontextprotocol.io/v2/`
+See the MCP SDK documentation in the references for complete details.
 
 ## Server Naming Convention
 
@@ -93,7 +86,7 @@ Create the following structure for Node/TypeScript MCP servers:
 ├── tsconfig.json
 ├── README.md
 ├── src/
-│   ├── index.ts          # Entry point: createServer() factory plus stdio/HTTP startup
+│   ├── index.ts          # Main entry point with McpServer initialization
 │   ├── types.ts          # TypeScript type definitions and interfaces
 │   ├── tools/            # Tool implementations (one file per domain)
 │   ├── services/         # API clients and shared utilities
@@ -119,21 +112,20 @@ Tools are registered using the `registerTool` method with the following requirem
 - Use Zod schemas for runtime input validation and type safety
 - The `description` field must be explicitly provided - JSDoc comments are NOT automatically extracted
 - Explicitly provide `title`, `description`, `inputSchema`, and `annotations`
-- The `inputSchema` must be a schema object such as `z.object({...})` (not a JSON schema)
-- `.describe()` text on each field becomes that argument's description in the advertised JSON Schema
+- The `inputSchema` must be a Zod schema object (not a JSON schema)
 - Type all parameters and return values explicitly
 
 ```typescript
-import { McpServer } from "@modelcontextprotocol/server";
-import * as z from "zod/v4";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
 
 const server = new McpServer({
-  name: "example-mcp-server",
+  name: "example-mcp",
   version: "1.0.0"
 });
 
 // Zod schema for input validation
-const UserSearchInputSchema = z.strictObject({
+const UserSearchInputSchema = z.object({
   query: z.string()
     .min(2, "Query must be at least 2 characters")
     .max(200, "Query must not exceed 200 characters")
@@ -149,10 +141,10 @@ const UserSearchInputSchema = z.strictObject({
     .min(0)
     .default(0)
     .describe("Number of results to skip for pagination"),
-  response_format: z.enum(ResponseFormat)
+  response_format: z.nativeEnum(ResponseFormat)
     .default(ResponseFormat.MARKDOWN)
     .describe("Output format: 'markdown' for human-readable or 'json' for machine-readable")
-});
+}).strict();
 
 // Type definition from Zod schema
 type UserSearchInput = z.infer<typeof UserSearchInputSchema>;
@@ -208,8 +200,9 @@ Error Handling:
   },
   async (params: UserSearchInput) => {
     try {
-      // Input validation is handled by the Zod schema before this runs
-      const data = await makeApiRequest<UserSearchResponse>(
+      // Input validation is handled by Zod schema
+      // Make API request using validated parameters
+      const data = await makeApiRequest<any>(
         "users/search",
         "GET",
         undefined,
@@ -220,8 +213,8 @@ Error Handling:
         }
       );
 
-      const users = data.users ?? [];
-      const total = data.total ?? 0;
+      const users = data.users || [];
+      const total = data.total || 0;
 
       if (!users.length) {
         return {
@@ -237,7 +230,7 @@ Error Handling:
         total,
         count: users.length,
         offset: params.offset,
-        users: users.map(user => ({
+        users: users.map((user: any) => ({
           id: user.id,
           name: user.name,
           email: user.email,
@@ -268,50 +261,48 @@ Error Handling:
 
       return {
         content: [{ type: "text", text: textContent }],
-        structuredContent: output
+        structuredContent: output // Modern pattern for structured data
       };
     } catch (error) {
       return {
         content: [{
           type: "text",
           text: handleApiError(error)
-        }],
-        isError: true
+        }]
       };
     }
   }
 );
 ```
 
-Arguments that fail the schema never reach the handler: the SDK returns an `isError: true` tool result describing the problem, so the model can retry. A handler that throws is also converted to an `isError: true` result.
-
 ## Zod Schemas for Input Validation
 
-Zod 4 provides runtime type validation. Zod 4.2+ is required so the SDK can convert schemas (and `.describe()` text) to JSON Schema:
+Zod provides runtime type validation:
 
 ```typescript
-import * as z from "zod/v4";
+import { z } from "zod";
 
 // Basic schema with validation
-const CreateUserSchema = z.strictObject({  // strictObject forbids extra fields
+const CreateUserSchema = z.object({
   name: z.string()
     .min(1, "Name is required")
     .max(100, "Name must not exceed 100 characters"),
-  email: z.email("Invalid email format"),
+  email: z.string()
+    .email("Invalid email format"),
   age: z.number()
     .int("Age must be a whole number")
     .min(0, "Age cannot be negative")
     .max(150, "Age cannot be greater than 150")
-});
+}).strict();  // Use .strict() to forbid extra fields
 
-// Enums: z.enum accepts a TypeScript enum (z.nativeEnum is deprecated in Zod 4)
+// Enums
 enum ResponseFormat {
   MARKDOWN = "markdown",
   JSON = "json"
 }
 
 const SearchSchema = z.object({
-  response_format: z.enum(ResponseFormat)
+  response_format: z.nativeEnum(ResponseFormat)
     .default(ResponseFormat.MARKDOWN)
     .describe("Output format")
 });
@@ -344,7 +335,7 @@ enum ResponseFormat {
 
 const inputSchema = z.object({
   query: z.string(),
-  response_format: z.enum(ResponseFormat)
+  response_format: z.nativeEnum(ResponseFormat)
     .default(ResponseFormat.MARKDOWN)
     .describe("Output format: 'markdown' for human-readable or 'json' for machine-readable")
 });
@@ -418,30 +409,27 @@ async function searchTool(params: SearchInput) {
 
 ## Error Handling
 
-Provide clear, actionable error messages. Return them as `isError: true` tool results so the model can read and react to them:
+Provide clear, actionable error messages:
 
 ```typescript
-class ApiError extends Error {
-  constructor(readonly status: number) {
-    super(`API request failed with status ${status}`);
-  }
-}
+import axios, { AxiosError } from "axios";
 
 function handleApiError(error: unknown): string {
-  if (error instanceof ApiError) {
-    switch (error.status) {
-      case 404:
-        return "Error: Resource not found. Please check the ID is correct.";
-      case 403:
-        return "Error: Permission denied. You don't have access to this resource.";
-      case 429:
-        return "Error: Rate limit exceeded. Please wait before making more requests.";
-      default:
-        return `Error: API request failed with status ${error.status}`;
+  if (error instanceof AxiosError) {
+    if (error.response) {
+      switch (error.response.status) {
+        case 404:
+          return "Error: Resource not found. Please check the ID is correct.";
+        case 403:
+          return "Error: Permission denied. You don't have access to this resource.";
+        case 429:
+          return "Error: Rate limit exceeded. Please wait before making more requests.";
+        default:
+          return `Error: API request failed with status ${error.response.status}`;
+      }
+    } else if (error.code === "ECONNABORTED") {
+      return "Error: Request timed out. Please try again.";
     }
-  }
-  if (error instanceof DOMException && error.name === "TimeoutError") {
-    return "Error: Request timed out. Please try again.";
   }
   return `Error: Unexpected error occurred: ${error instanceof Error ? error.message : String(error)}`;
 }
@@ -449,34 +437,32 @@ function handleApiError(error: unknown): string {
 
 ## Shared Utilities
 
-Extract common functionality into reusable functions. Node 20+ ships `fetch`, so no HTTP client dependency is needed:
+Extract common functionality into reusable functions:
 
 ```typescript
 // Shared API request function
 async function makeApiRequest<T>(
   endpoint: string,
   method: "GET" | "POST" | "PUT" | "DELETE" = "GET",
-  body?: unknown,
-  params?: Record<string, string | number>
+  data?: any,
+  params?: any
 ): Promise<T> {
-  const url = new URL(`${API_BASE_URL}/${endpoint}`);
-  for (const [key, value] of Object.entries(params ?? {})) {
-    url.searchParams.set(key, String(value));
+  try {
+    const response = await axios({
+      method,
+      url: `${API_BASE_URL}/${endpoint}`,
+      data,
+      params,
+      timeout: 30000,
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      }
+    });
+    return response.data;
+  } catch (error) {
+    throw error;
   }
-
-  const response = await fetch(url, {
-    method,
-    body: body === undefined ? undefined : JSON.stringify(body),
-    headers: {
-      "Content-Type": "application/json",
-      "Accept": "application/json"
-    },
-    signal: AbortSignal.timeout(30_000)
-  });
-  if (!response.ok) {
-    throw new ApiError(response.status);
-  }
-  return (await response.json()) as T;
 }
 ```
 
@@ -487,14 +473,14 @@ Always use async/await for network requests and I/O operations:
 ```typescript
 // Good: Async network request
 async function fetchData(resourceId: string): Promise<ResourceData> {
-  const response = await fetch(`${API_URL}/resource/${resourceId}`);
-  return (await response.json()) as ResourceData;
+  const response = await axios.get(`${API_URL}/resource/${resourceId}`);
+  return response.data;
 }
 
 // Bad: Promise chains
 function fetchData(resourceId: string): Promise<ResourceData> {
-  return fetch(`${API_URL}/resource/${resourceId}`)
-    .then(response => response.json());  // Harder to read and maintain
+  return axios.get(`${API_URL}/resource/${resourceId}`)
+    .then(response => response.data);  // Harder to read and maintain
 }
 ```
 
@@ -521,7 +507,7 @@ interface UserResponse {
 const UserSchema = z.object({
   id: z.string(),
   name: z.string(),
-  email: z.email(),
+  email: z.string().email(),
   team: z.string().optional(),
   active: z.boolean()
 });
@@ -543,8 +529,6 @@ async function getUser(id: string): Promise<any> {
 
 ### package.json
 
-Ranges below match the published v2 packages and the toolchain the SDK itself builds with (checked 2026-10-26; see SKILL.md). Drop the Express and Node adapter packages if the server only speaks stdio.
-
 ```json
 {
   "name": "{service}-mcp-server",
@@ -559,20 +543,17 @@ Ranges below match the published v2 packages and the toolchain the SDK itself bu
     "clean": "rm -rf dist"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=18"
   },
   "dependencies": {
-    "@modelcontextprotocol/express": "^2.0.2",
-    "@modelcontextprotocol/node": "^2.1.2",
-    "@modelcontextprotocol/server": "^2.4.0",
-    "express": "^5.2.1",
-    "zod": "^4.2.0"
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "axios": "^1.7.9",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@types/express": "^5.0.6",
-    "@types/node": "^24.10.1",
-    "tsx": "^4.16.5",
-    "typescript": "^5.9.3"
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
   }
 }
 ```
@@ -604,8 +585,6 @@ Ranges below match the published v2 packages and the toolchain the SDK itself bu
 
 ## Complete Example
 
-The server is built by a `createServer()` factory. `serveStdio` calls it once per stdio connection; `createMcpHandler` calls it once per HTTP request, so register everything inside the factory and keep shared resources (pools, caches) at module scope.
-
 ```typescript
 #!/usr/bin/env node
 /**
@@ -615,11 +594,10 @@ The server is built by a `createServer()` factory. `serveStdio` calls it once pe
  * project management, and data export capabilities.
  */
 
-import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
-import { serveStdio } from "@modelcontextprotocol/server/stdio";
-import { createMcpExpressApp } from "@modelcontextprotocol/express";
-import { toNodeHandler } from "@modelcontextprotocol/node";
-import * as z from "zod/v4";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+import axios, { AxiosError } from "axios";
 
 // Constants
 const API_BASE_URL = "https://api.example.com/v1";
@@ -632,7 +610,7 @@ enum ResponseFormat {
 }
 
 // Zod schemas
-const UserSearchInputSchema = z.strictObject({
+const UserSearchInputSchema = z.object({
   query: z.string()
     .min(2, "Query must be at least 2 characters")
     .max(200, "Query must not exceed 200 characters")
@@ -648,68 +626,134 @@ const UserSearchInputSchema = z.strictObject({
     .min(0)
     .default(0)
     .describe("Number of results to skip for pagination"),
-  response_format: z.enum(ResponseFormat)
+  response_format: z.nativeEnum(ResponseFormat)
     .default(ResponseFormat.MARKDOWN)
     .describe("Output format: 'markdown' for human-readable or 'json' for machine-readable")
-});
+}).strict();
 
 type UserSearchInput = z.infer<typeof UserSearchInputSchema>;
 
-interface UserSearchResponse {
-  total?: number;
-  users?: { id: string; name: string; email: string; team?: string; active?: boolean }[];
+// Shared utility functions
+async function makeApiRequest<T>(
+  endpoint: string,
+  method: "GET" | "POST" | "PUT" | "DELETE" = "GET",
+  data?: any,
+  params?: any
+): Promise<T> {
+  try {
+    const response = await axios({
+      method,
+      url: `${API_BASE_URL}/${endpoint}`,
+      data,
+      params,
+      timeout: 30000,
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      }
+    });
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
 }
 
-// Shared utilities: ApiError, makeApiRequest, and handleApiError as shown above
+function handleApiError(error: unknown): string {
+  if (error instanceof AxiosError) {
+    if (error.response) {
+      switch (error.response.status) {
+        case 404:
+          return "Error: Resource not found. Please check the ID is correct.";
+        case 403:
+          return "Error: Permission denied. You don't have access to this resource.";
+        case 429:
+          return "Error: Rate limit exceeded. Please wait before making more requests.";
+        default:
+          return `Error: API request failed with status ${error.response.status}`;
+      }
+    } else if (error.code === "ECONNABORTED") {
+      return "Error: Request timed out. Please try again.";
+    }
+  }
+  return `Error: Unexpected error occurred: ${error instanceof Error ? error.message : String(error)}`;
+}
 
-// Server factory
-function createServer(): McpServer {
-  const server = new McpServer({
-    name: "example-mcp-server",
-    version: "1.0.0"
+// Create MCP server instance
+const server = new McpServer({
+  name: "example-mcp",
+  version: "1.0.0"
+});
+
+// Register tools
+server.registerTool(
+  "example_search_users",
+  {
+    title: "Search Example Users",
+    description: `[Full description as shown above]`,
+    inputSchema: UserSearchInputSchema,
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true
+    }
+  },
+  async (params: UserSearchInput) => {
+    // Implementation as shown above
+  }
+);
+
+// Main function
+// For stdio (local):
+async function runStdio() {
+  if (!process.env.EXAMPLE_API_KEY) {
+    console.error("ERROR: EXAMPLE_API_KEY environment variable is required");
+    process.exit(1);
+  }
+
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+  console.error("MCP server running via stdio");
+}
+
+// For streamable HTTP (remote):
+async function runHTTP() {
+  if (!process.env.EXAMPLE_API_KEY) {
+    console.error("ERROR: EXAMPLE_API_KEY environment variable is required");
+    process.exit(1);
+  }
+
+  const app = express();
+  app.use(express.json());
+
+  app.post('/mcp', async (req, res) => {
+    const transport = new StreamableHTTPServerTransport({
+      sessionIdGenerator: undefined,
+      enableJsonResponse: true
+    });
+    res.on('close', () => transport.close());
+    await server.connect(transport);
+    await transport.handleRequest(req, res, req.body);
   });
 
-  server.registerTool(
-    "example_search_users",
-    {
-      title: "Search Example Users",
-      description: `[Full description as shown above]`,
-      inputSchema: UserSearchInputSchema,
-      annotations: {
-        readOnlyHint: true,
-        destructiveHint: false,
-        idempotentHint: true,
-        openWorldHint: true
-      }
-    },
-    async (params: UserSearchInput) => {
-      // Implementation as shown above
-    }
-  );
-
-  return server;
+  const port = parseInt(process.env.PORT || '3000');
+  app.listen(port, () => {
+    console.error(`MCP server running on http://localhost:${port}/mcp`);
+  });
 }
 
-if (!process.env.EXAMPLE_API_KEY) {
-  console.error("ERROR: EXAMPLE_API_KEY environment variable is required");
-  process.exit(1);
-}
-
-if (process.env.TRANSPORT === "http") {
-  // Streamable HTTP (remote). createMcpExpressApp validates Host and Origin on localhost binds.
-  const handler = createMcpHandler(createServer);
-  const app = createMcpExpressApp();
-  const node = toNodeHandler(handler);
-  app.all("/mcp", (req, res) => void node(req, res, req.body));
-
-  const port = Number(process.env.PORT ?? 3000);
-  app.listen(port, "127.0.0.1", () => {
-    console.error(`MCP server running on http://127.0.0.1:${port}/mcp`);
+// Choose transport based on environment
+const transport = process.env.TRANSPORT || 'stdio';
+if (transport === 'http') {
+  runHTTP().catch(error => {
+    console.error("Server error:", error);
+    process.exit(1);
   });
 } else {
-  // stdio (local). stdout carries the protocol, so log with console.error only.
-  serveStdio(createServer);
-  console.error("MCP server running via stdio");
+  runStdio().catch(error => {
+    console.error("Server error:", error);
+    process.exit(1);
+  });
 }
 ```
 
@@ -719,50 +763,52 @@ if (process.env.TRANSPORT === "http") {
 
 ### Resource Registration
 
-Expose data as resources for efficient, URI-based access. `registerResource` takes a name, a URI or `ResourceTemplate`, metadata (pass `{}` if you have none), and a read callback:
+Expose data as resources for efficient, URI-based access:
 
 ```typescript
-import { ResourceTemplate } from "@modelcontextprotocol/server";
+import { ResourceTemplate } from "@modelcontextprotocol/sdk/types.js";
 
-// Fixed URI
+// Register a resource with URI template
 server.registerResource(
-  "app-config",
-  "config://app",
   {
-    title: "Application Config",
-    description: "Application configuration data",
-    mimeType: "text/plain"
-  },
-  async uri => ({
-    contents: [{ uri: uri.href, text: await loadConfig() }]
-  })
-);
-
-// URI template; the list callback makes instances appear in resources/list
-server.registerResource(
-  "document",
-  new ResourceTemplate("file://documents/{name}", {
-    list: async () => ({
-      resources: (await getAvailableDocuments()).map(doc => ({
-        uri: `file://documents/${doc.name}`,
-        name: doc.name,
-        mimeType: "text/plain",
-        description: doc.description
-      }))
-    })
-  }),
-  {
-    title: "Document Resource",
+    uri: "file://documents/{name}",
+    name: "Document Resource",
     description: "Access documents by name",
     mimeType: "text/plain"
   },
-  async (uri, { name }) => ({
-    contents: [{ uri: uri.href, mimeType: "text/plain", text: await loadDocument(String(name)) }]
-  })
-);
-```
+  async (uri: string) => {
+    // Extract parameter from URI
+    const match = uri.match(/^file:\/\/documents\/(.+)$/);
+    if (!match) {
+      throw new Error("Invalid URI format");
+    }
 
-Pass `{ list: undefined }` when a template's instances cannot be enumerated. Validate template variables before using them as file paths.
+    const documentName = match[1];
+    const content = await loadDocument(documentName);
+
+    return {
+      contents: [{
+        uri,
+        mimeType: "text/plain",
+        text: content
+      }]
+    };
+  }
+);
+
+// List available resources dynamically
+server.registerResourceList(async () => {
+  const documents = await getAvailableDocuments();
+  return {
+    resources: documents.map(doc => ({
+      uri: `file://documents/${doc.name}`,
+      name: doc.name,
+      mimeType: "text/plain",
+      description: doc.description
+    }))
+  };
+});
+```
 
 **When to use Resources vs Tools:**
 - **Resources**: For data access with simple URI-based parameters
@@ -777,33 +823,35 @@ The TypeScript SDK supports two main transport mechanisms:
 #### Streamable HTTP (Recommended for Remote Servers)
 
 ```typescript
-import { createMcpHandler } from "@modelcontextprotocol/server";
-import { createMcpExpressApp } from "@modelcontextprotocol/express";
-import { toNodeHandler } from "@modelcontextprotocol/node";
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import express from "express";
 
-// The factory runs once per HTTP request; the handler keeps no state between requests
-const handler = createMcpHandler(createServer);
+const app = express();
+app.use(express.json());
 
-const app = createMcpExpressApp();  // express.json() plus Host/Origin validation
-const node = toNodeHandler(handler);
-app.all("/mcp", (req, res) => void node(req, res, req.body));
+app.post('/mcp', async (req, res) => {
+  // Create new transport for each request (stateless, prevents request ID collisions)
+  const transport = new StreamableHTTPServerTransport({
+    sessionIdGenerator: undefined,
+    enableJsonResponse: true
+  });
 
-app.listen(3000, "127.0.0.1");
+  res.on('close', () => transport.close());
+
+  await server.connect(transport);
+  await transport.handleRequest(req, res, req.body);
+});
+
+app.listen(3000);
 ```
-
-- `createMcpHandler(factory)` returns `{ fetch, close, notify, bus }`. On Workers, Deno, or Bun, `export default handler` is the whole mount; Node frameworks wrap it once with `toNodeHandler`.
-- The bare handler validates no `Host` or `Origin` header and verifies no token. `createMcpExpressApp()` adds the header checks on localhost binds; when binding `0.0.0.0`, pass `createMcpExpressApp({ host: "0.0.0.0", allowedHosts: ["api.example.com"] })`.
-- For auth, verify the bearer token in front of the handler (`requireBearerAuth` from `@modelcontextprotocol/express`); tool handlers read the result as `ctx.http.authInfo`.
-- Responses are a single JSON body unless a handler emits progress first; `createMcpHandler(factory, { responseMode: "json" })` pins JSON and drops mid-call notifications.
-- The same handler serves 2025-era clients statelessly by default.
 
 #### stdio (For Local Integrations)
 
 ```typescript
-import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 
-const handle = serveStdio(createServer);
-process.on("SIGINT", () => void handle.close());
+const transport = new StdioServerTransport();
+await server.connect(transport);
 ```
 
 **Transport selection:**
@@ -815,82 +863,18 @@ process.on("SIGINT", () => void handle.close());
 Notify clients when server state changes:
 
 ```typescript
-// Registration handles notify for you
-const report = server.registerTool("run_report", { description: "Run the weekly report" }, async () => ({
-  content: [{ type: "text", text: "report queued" }]
-}));
-report.update({ description: "Run the weekly report and email it" });  // sends tools/list_changed
-report.disable();                                                       // sends tools/list_changed
+// Notify when tools list changes
+server.notification({
+  method: "notifications/tools/list_changed"
+});
 
-// Explicit notifications for changes the registration API cannot see
-server.sendToolListChanged();
-server.sendResourceListChanged();
-
-// Behind createMcpHandler the instance is per-request, so publish through the handler
-handler.notify.toolsChanged();
-handler.notify.resourceUpdated("config://app");
+// Notify when resources change
+server.notification({
+  method: "notifications/resources/list_changed"
+});
 ```
 
-On 2026-07-28 connections, change notifications reach only clients that opened a `subscriptions/listen` stream asking for them. Use notifications sparingly - only when server capabilities genuinely change.
-
-### Progress
-
-Every handler receives a context as its second argument. Request-scoped helpers live on `ctx.mcpReq`:
-
-```typescript
-async ({ files }, ctx) => {
-  const progressToken = ctx.mcpReq._meta?.progressToken;
-  for (let i = 0; i < files.length; i++) {
-    // ... process files[i] ...
-    if (progressToken !== undefined) {
-      await ctx.mcpReq.notify({
-        method: "notifications/progress",
-        params: { progressToken, progress: i + 1, total: files.length }
-      });
-    }
-  }
-  return { content: [{ type: "text", text: `Processed ${files.length} files` }] };
-}
-```
-
-MCP Logging is Deprecated in spec 2026-07-28; log to stderr (`console.error`) or OpenTelemetry instead.
-
-### Asking the User (Elicitation)
-
-Return the question instead of pushing it. On 2026-07-28 connections the client answers and retries the call; for older clients the SDK's legacy shim (on by default) sends a real `elicitation/create` request and re-enters the handler, so one handler serves both:
-
-```typescript
-import type { CallToolResult, InputRequiredResult } from "@modelcontextprotocol/server";
-import { acceptedContent, inputRequired } from "@modelcontextprotocol/server";
-
-const confirmationSchema = z.object({ confirm: z.boolean() });
-
-server.registerTool(
-  "example_delete_project",
-  {
-    description: "Delete a project after the user confirms",
-    inputSchema: z.object({ project_id: z.string() }),
-    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true }
-  },
-  async ({ project_id }, ctx): Promise<CallToolResult | InputRequiredResult> => {
-    const answer = acceptedContent(ctx.mcpReq.inputResponses, "confirm", confirmationSchema);
-    if (answer?.confirm !== true) {
-      return inputRequired({
-        inputRequests: {
-          confirm: inputRequired.elicit({
-            message: `Delete project ${project_id}? This cannot be undone.`,
-            requestedSchema: confirmationSchema
-          })
-        }
-      });
-    }
-    await makeApiRequest(`projects/${project_id}`, "DELETE");
-    return { content: [{ type: "text", text: `Deleted project ${project_id}` }] };
-  }
-);
-```
-
-`ctx.mcpReq.elicitInput` is the 2025-era push form and throws on 2026-07-28 requests. Elicitation schemas must be flat objects of primitive fields. Never collect passwords, API keys, or payment details through form elicitation; use URL mode or an out-of-band flow.
+Use notifications sparingly - only when server capabilities genuinely change.
 
 ---
 
@@ -946,7 +930,7 @@ Before finalizing your Node/TypeScript MCP server implementation, ensure:
 - [ ] All tools registered using `registerTool` with complete configuration
 - [ ] All tools include `title`, `description`, `inputSchema`, and `annotations`
 - [ ] Annotations correctly set (readOnlyHint, destructiveHint, idempotentHint, openWorldHint)
-- [ ] All tools use Zod 4 schema objects for input validation, with `z.strictObject` where extra fields must be rejected
+- [ ] All tools use Zod schemas for runtime input validation with `.strict()` enforcement
 - [ ] All Zod schemas have proper constraints and descriptive error messages
 - [ ] All tools have comprehensive descriptions with explicit input/output types
 - [ ] Descriptions include return value examples and complete schema documentation
@@ -957,16 +941,16 @@ Before finalizing your Node/TypeScript MCP server implementation, ensure:
 - [ ] Strict TypeScript is enabled in tsconfig.json
 - [ ] No use of `any` type - use `unknown` or proper types instead
 - [ ] All async functions have explicit Promise<T> return types
-- [ ] Error handling uses proper type guards (e.g., `instanceof ApiError`, `z.ZodError`)
+- [ ] Error handling uses proper type guards (e.g., `axios.isAxiosError`, `z.ZodError`)
 
 ### Advanced Features (where applicable)
 - [ ] Resources registered for appropriate data endpoints
-- [ ] Appropriate transport configured (`serveStdio` or `createMcpHandler`), with Host/Origin validation in front of HTTP
+- [ ] Appropriate transport configured (stdio or streamable HTTP)
 - [ ] Notifications implemented for dynamic server capabilities
 - [ ] Type-safe with SDK interfaces
 
 ### Project Configuration
-- [ ] Package.json depends on `@modelcontextprotocol/server` v2 and `zod` ^4.2, with no `@modelcontextprotocol/sdk` imports left
+- [ ] Package.json includes all necessary dependencies
 - [ ] Build script produces working JavaScript in dist/ directory
 - [ ] Main entry point is properly configured as dist/index.js
 - [ ] Server name follows format: `{service}-mcp-server`
@@ -983,6 +967,6 @@ Before finalizing your Node/TypeScript MCP server implementation, ensure:
 ### Testing and Build
 - [ ] `npm run build` completes successfully without errors
 - [ ] dist/index.js created and executable
-- [ ] Server lists and calls tools in the MCP Inspector: `npx @modelcontextprotocol/inspector node dist/index.js`
+- [ ] Server runs: `node dist/index.js --help`
 - [ ] All imports resolve correctly
 - [ ] Sample tool calls work as expected

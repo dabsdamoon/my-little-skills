@@ -94,8 +94,9 @@ referenced autoresearch README states MIT without a separate root license file.
   distinct from GPQA's MIT code notice. Copied DiscoveryBench database material
   retains ODC-By notices. These benchmark data are not relicensed under MIT.
 - Anthropic skills and local adaptations of them keep their existing notices.
-  In particular, `docx`, `pdf`, `pptx`, and `xlsx` carry their own proprietary
-  terms. Their licenses and instruction bodies are unchanged by this work.
+  `docx`, `pdf`, `pptx`, and `xlsx` are Apache License 2.0 as of the
+  anthropics/skills revision `c82f95b`; their `LICENSE.txt` files are copied
+  from that revision unchanged.
 - `database-migrations` and `web-security-checklist`: existing Affaan Mustafa
   MIT licenses and provenance notices are preserved unchanged.
 - `humanize-korean`: existing epoko77-ai MIT license and notice are preserved.

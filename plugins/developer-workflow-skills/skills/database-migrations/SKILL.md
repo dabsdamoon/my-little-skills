@@ -53,6 +53,8 @@ ALTER TABLE users ADD COLUMN is_active boolean NOT NULL DEFAULT true;
 - `ADD COLUMN ... NOT NULL` with no default fails on a table that has rows, because every existing row would be NULL. It errors; it does not rewrite. Use the NOT NULL pattern below instead.
 - A volatile default rewrites the whole table and its indexes while holding `ACCESS EXCLUSIVE`. `clock_timestamp()` is the docs' example, and the same applies to any function marked VOLATILE. So do identity columns, stored generated columns, and domains with constraints. On a large table, add the column without the default and backfill it.
 
+[`examples/postgres-add-column.sql`](examples/postgres-add-column.sql) checks these behaviors on PostgreSQL 11+ with a temporary table: the lock, which statements rewrite, and the NOT NULL failure. Run it against a local or scratch database with `psql -X -v ON_ERROR_STOP=1 -f examples/postgres-add-column.sql`, without `-1`.
+
 ### Make an existing column NOT NULL
 
 `SET NOT NULL` scans the whole table under `ACCESS EXCLUSIVE`, unless a valid `CHECK` constraint already proves there are no NULLs. Prove it first with a lighter lock:
@@ -110,13 +112,14 @@ WHERE NOT indisvalid;
 Never rename in place while old code is still running. Run these steps in order:
 
 1. **Expand (migration):** `ALTER TABLE users ADD COLUMN display_name text;`
-2. **Dual-write (deploy):** the app writes both `username` and `display_name`, and still reads `username`.
-3. **Backfill (script):** copy existing rows in batches after step 2 is live, so rows written during the backfill are already covered.
-4. **Verify:** `SELECT count(*) FROM users WHERE display_name IS NULL AND username IS NOT NULL;` returns 0.
-5. **Switch reads (deploy):** the app reads `display_name`. Then stop writing `username`.
-6. **Contract (migration):** drop `username` once no deployed version reads it, including the version you would roll back to.
+2. **Dual-write (deploy):** the app still reads `username` and writes both columns in the same statement on every insert and update path, including jobs, imports, and admin tools.
+3. **Drain:** wait until no instance of the previous version is running and its in-flight transactions have finished. A rolling deploy keeps old writers alive for a while.
+4. **Backfill (script):** copy in keyset batches, as in the backfill pattern below, with `SET display_name = username` and `AND display_name IS DISTINCT FROM username`. The `UPDATE` reads the current value; never write back a value the script fetched earlier.
+5. **Verify:** `SELECT count(*) FROM users WHERE display_name IS DISTINCT FROM username;` returns 0. A NULL-only check misses stale non-NULL values.
+6. **Switch reads (deploy):** the app reads `display_name` and keeps writing both columns for the whole rollback window, so rolling back reads current data.
+7. **Contract:** after the rollback window, move constraints, indexes, and other dependencies to `display_name`, deploy a version that uses only `display_name`, and drop `username` in a later migration once nothing reads it.
 
-Backfilling before dual-write (step 3 before step 2) loses every row written in between.
+Backfilling before dual-write is live everywhere loses rows written in between, or leaves stale values that a NULL-only retry cannot repair. Once new-only writes start, `username` goes stale: do not rerun the backfill or roll back to a version that reads `username` without reconciling first. [`examples/postgres-column-rename.sql`](examples/postgres-column-rename.sql) reproduces the stale value and checks the reconciliation on a temporary table.
 
 ### Drop a column
 
@@ -303,7 +306,7 @@ The second check also flags indexes on brand-new tables, where a plain `CREATE I
 | `CREATE INDEX` on a busy table | Blocks writes for the whole build | `CREATE INDEX CONCURRENTLY` in its own file |
 | `CONCURRENTLY ... IF NOT EXISTS` as a retry | Keeps the INVALID index from the failed build | Check `indisvalid`, drop, and rebuild |
 | Backfill inside a migration | One long transaction, or `COMMIT` errors | Keyset-batched script through `psql` |
-| Backfill before dual-write | Misses rows written in between | Dual-write deploy first, then backfill |
+| Backfill before dual-write is live everywhere | Misses rows, or leaves stale values a NULL-only check cannot see | Dual-write, drain old writers, backfill with `IS DISTINCT FROM`, verify parity |
 | Editing a migration that already ran | Environments drift | New forward migration |
 | Policies created only in the dashboard | Not reproducible; lost on reset | Capture with `supabase db diff -f` |
 
@@ -321,6 +324,7 @@ Checked 2026-10-26.
 - PostgreSQL, PL/pgSQL `SELECT INTO` with no rows and `%TYPE`: https://www.postgresql.org/docs/18/plpgsql-statements.html, https://www.postgresql.org/docs/18/plpgsql-declarations.html
 - PostgreSQL, frontend protocol (multi-statement implicit transaction): https://www.postgresql.org/docs/current/protocol-flow.html
 - PostgreSQL 18, psql (`-f`, `-v`, `ON_ERROR_STOP`, `AUTOCOMMIT`, `-1`): https://www.postgresql.org/docs/18/app-psql.html
+- PostgreSQL, Read Committed rechecks a concurrently updated row (backfill with the current value): https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED
 - Lock queue behind a waiting ALTER TABLE: https://www.depesz.com/?p=3687
 - Supabase CLI reference (`migration new`, `db diff`, `db push --dry-run`, `db reset`, `migration list`): https://supabase.com/docs/reference/cli/supabase-migration-new, https://supabase.com/docs/reference/cli/supabase-db-diff
 - Supabase database migrations guide: https://supabase.com/docs/guides/deployment/database-migrations

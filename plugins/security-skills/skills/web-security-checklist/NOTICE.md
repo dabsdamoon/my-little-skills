@@ -7,6 +7,7 @@ by Affaan Mustafa.
 - Upstream: https://github.com/affaan-m/everything-claude-code
 - Upstream path: `skills/security-review/SKILL.md`
 - Vendored from commit `afa5651e9fcd082ebdc6e8e21189ab491bed7234` (2026-09-12)
+- Synchronized with commit `bf100d562a6643406a67a0ec3c63a6b68058112f` (2026-12-15)
 - Upstream license: MIT. The upstream `LICENSE` text and copyright line are
   reproduced unchanged in `LICENSE.txt` next to this file.
 
@@ -71,3 +72,14 @@ authorization guidance, and GitHub Actions pinning.
 
 Every API, command, flag, and version in `SKILL.md` was checked against the
 sources in its "Sources" section on 2026-10-26.
+
+## 2026-12-17 synchronization
+
+Upstream's December security fixes (secret printing, client-supplied upload
+types, `SameSite=Strict` everywhere, CSRF token binding, the Solana `verify`
+import) mostly reach conclusions this fork had already adopted. From that
+revision the fork takes: rotating any secret that reached git history,
+re-encoding uploaded images with a pixel limit, enforcing the size limit before
+buffering, serving uploads with `nosniff`, and the note that
+`Sec-Fetch-Site: same-site` admits sibling subdomains. No upstream code is
+copied, and the removed Solana and cloud-infrastructure material stays out.

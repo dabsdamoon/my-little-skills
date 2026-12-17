@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires a browser to view generated HTML files. Optional surf-cli for AI image generation.
 metadata:
   author: nicobailon
-  version: "0.15.0"
+  version: "0.16.0"
 ---
 
 # Visual Explainer
@@ -14,7 +14,7 @@ Turn what you know into something a person understands in ten seconds. The defau
 
 ## Deliver
 
-- Write `<descriptive-name>.src.html` in the output directory: native Pi uses `prepare`'s reported `outputDir`; elsewhere use the tool's directory, the user's path, or `~/.agent/diagrams/`. Pick a register with `<html data-register="…">` and put `<link rel="stylesheet" href="kit.css" data-ve-kit>` in `<head>`. The kit (`references/kit.md`) brings tokens, fonts, figure CSS, and script; add only this page's CSS. CDN only for libraries.
+- Write `<descriptive-name>.src.html` in the output directory: native Pi uses `prepare`'s reported `outputDir`; elsewhere use the tool's directory, the user's path, or `~/.agents/diagrams/`. Pick a register with `<html data-register="…">` and put `<link rel="stylesheet" href="kit.css" data-ve-kit>` in `<head>`. The kit (`references/kit.md`) brings tokens, fonts, figure CSS, and script; add only this page's CSS. CDN only for libraries.
 - Render to `<name>.html`. Pi: `visual_explainer` `prepare` → `render` with `path:"<name>.src.html"` (ask before `prepare` unless a visual was requested). MCP: `visual_explainer_render_html` with `path` (no file access: `html` + `filename`). Elsewhere: `node <this skill's directory>/kit/render.mjs <name>.src.html --open`. A source error writes nothing until it is fixed. `viewer:"glimpse"` only on request.
 - The render then looks at the page in a browser: fix every `✗` it lists, look at its sheet once (Pi and MCP attach it; elsewhere open the printed path), then fix with small edits to the `.src.html` and render again. Never write the whole page again, or write browser scripts or take screenshots to check a page. No comments in the source.
 - Never read the kit's CSS, JS, or `.mjs` source for a page; the references and render errors cover what a page needs. Only a standalone slide or video deck copies the one block its reference names from `kit/kit.css`.
@@ -48,7 +48,7 @@ Shape the page to the content; merge, reorder, or drop sections.
 
 | Content | Figure |
 |---|---|
-| Architecture, data flow, pipeline, state, sequence, schema, before/after | hand-drawn SVG (`references/diagrams.md`), with flow dots, stepped, or replayed when it moves; a plain box-and-arrow flow can be `<ve-flow>` |
+| Architecture, data flow, pipeline, state, sequence, schema, before/after | `<ve-flow>` for a plain box-and-arrow flow, stepped or replayed when it moves (`references/kit.md`); hand-drawn SVG (`references/diagrams.md`) for what `<ve-flow>` can't draw: flow dots, a sequence or schema, a before/after side by side, exact geometry |
 | A claim in one small part: permission bits, a key's fields | a close-up of that part, drawn large, values on it |
 | Cards, timelines, file maps | CSS grid |
 | Scenarios, failure modes, options | small multiples |
@@ -60,7 +60,7 @@ Shape the page to the content; merge, reorder, or drop sections.
 | A setting to feel: TTL, rollout % | live figure |
 | Slide deck, only when asked (`/generate-slides`, `--slides`); PPTX only on request or `--pptx` | `references/slides.md` |
 
-Hand-drawn SVG is the default; never bend a figure to fit a tag. Steppers, replays, live figures, and three.js: `references/motion.md`. Mermaid only when the user asks for it or supplies its source; images (a hero or concept art) only when an image tool exists; both, and the older v0.11 recipes: `references/extras.md`. Do not read or copy `templates/page.html`.
+Hand-drawn SVG is the default for anything a tag can't draw as it stands; never bend a figure to fit a tag. Steppers, replays, live figures, and three.js: `references/motion.md`. Mermaid only when the user asks for it or supplies its source; images (a hero or concept art) only when an image tool exists; both, and the older v0.11 recipes: `references/extras.md`. Do not read or copy `templates/page.html`.
 
 ## Words
 
