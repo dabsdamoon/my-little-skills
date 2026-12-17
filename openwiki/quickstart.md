@@ -5,7 +5,7 @@ description: What my-little-skills provides and how the product-context wiki wor
 tags: [product, skills, product-context]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T10:03:15.983Z
+    at: 2026-12-17T04:10:12.806Z
 sources:
   - id: openwiki-source-e806ba82c1dc93b631154825
     resource: repo://plugins/product-context-skills/README.md
@@ -15,7 +15,7 @@ sources:
     resource: repo://skills/product-context/references/subscription-wiki.md
   - id: openwiki-source-901fc0d98522e338a3c22bbb
     resource: repo://skills/product-context/SKILL.md
-generated: { by: "claude-code", at: "2026-12-05T10:03:15.983Z" }
+generated: { by: "claude-code", at: "2026-12-17T04:10:12.806Z" }
 ---
 
 # Quickstart
@@ -40,6 +40,16 @@ my-little-skills is a curated Agent Skills and plugin marketplace for Codex/Open
 - `procedure-checklist` is listed in `developer-workflow-skills`. It saves agreed steps as a reusable Markdown checklist and records progress while preserving completed steps and result links.
 - `research-workflow-skills` includes `model-quality-compare`. Its default GPT pilot uses four CLI calls with 24 original text cases and objective grading, and never silently switches to API billing. The pilot reached 100% for both models and cannot establish a general winner.
 - An artifact workflow covers implementation, structure and research outcomes with independent starter copies, frozen executable checks and separate blinded review. Evidence is kept for an expanded low-effort evaluation and a fresh-session Terra/Sonnet comparison, which also supports exact Claude model IDs via Claude.ai subscription login.
+
+## Paper writing and review
+
+`research-workflow-skills` also lists `orchestra-ml-paper-writing`, `scholar-ml-paper-writing`, `grounded-paper-writing` and `paper-review`. Invoke each by name: `$<name>` in Codex or `/research-workflow-skills:<name>` in Claude Code.
+
+- `orchestra-ml-paper-writing` is imported from Orchestra Research `ml-paper-writing` (pinned at `773a529`): narrative, venue templates, citation verification and checklists.
+- `scholar-ml-paper-writing` is imported from claude-scholar `ml-paper-writing` and `paper-miner` (pinned at `a37613c`): a claim ledger gate, literature research and a global writing memory kept at `~/.local/share/scholar-ml-paper-writing/` so updates cannot erase it.
+- The two imported skills change only names, frontmatter layout and links to unbundled skills; their `UPSTREAM.md` files list every change and the upstream MIT notices. Bundled conference templates keep their own terms.
+- `grounded-paper-writing` is original, built on both. It adds an optional per-paper writing brief, patterns anchored to exemplar passages, introductions compared on one evidence ledger, structure chosen from intent and results, and a claim and citation check script.
+- `paper-review` reviews a draft written with any of them or by hand through three lenses (evidence, reader, referee). It reports ranked findings, each with a location, evidence and an actionable fix, plus a number audit and a table of rival explanations.
 
 ## Product-context harness
 

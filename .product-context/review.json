@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "product": "my-little-skills-product-context",
-  "snapshot": "2d3b85d0d3635ac6b6e65051252c026ab715951c8ac7ff271c8b03a8147883e3",
+  "snapshot": "c3f26bafa2ce8320a43b91221c336d91c88f3e1bd2e7950011a0b33dce028295",
   "files": {
-    "README.md": "4207db0cc4b6107e5272671e6a338585d7b2399f53b8b5cd0753df39cd10e702",
+    "README.md": "89041ba1151cfa7c4fcfdfbc1b9fe94d56d1b7a3e7a85090b9fb58f157ed2b56",
     "plugins/product-context-skills/README.md": "834a7904be591d7fca841def64fef563e50b0dad2b18820a7b3d0d0aa179613a",
     "skills/product-context/SKILL.md": "c1a17ca3d95e0f230f418048396bb4895639022863cb1105abc9442d475f3346",
     "skills/product-context/references/format.md": "f7be0fd4922c62b3a5af4edf6a2403fa2fea6049255826f612ec0beca3158ffa",
@@ -22,7 +22,7 @@
   },
   "questions": [],
   "actor": "agent:claude",
-  "note": "Updated quickstart for README changes (procedure-checklist skill, model-quality-compare evaluations); reconfirmed four stale README claims. No source or policy changes.",
-  "recorded_at": "2026-12-05T10:03:37.460177+00:00",
-  "git_head": "ba8ffe8c73ceb595a2efc17ebbd3bcaf509e314f"
+  "note": "Updated quickstart for README changes: added paper-writing and paper-review skills in research-workflow-skills; reconfirmed seven stale README claims. No source or policy changes.",
+  "recorded_at": "2026-12-17T04:10:37.712816+00:00",
+  "git_head": "c79f6f54cc866dc55e460a031059b011fd57765e"
 }
