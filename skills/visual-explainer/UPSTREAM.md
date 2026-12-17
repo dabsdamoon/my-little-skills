@@ -1,9 +1,9 @@
 # Upstream provenance — visual-explainer
 
 - Source: https://github.com/nicobailon/visual-explainer
-- Revision: `9d5f880b7e8e0a9a80c890b8e1bb6918b68481ad` (release `v0.15.0`).
+- Revision: `916b21212eac7ed002d00ef5dd12695099775521` (release `v0.16.0` plus two later commits on `main`: an ffmpeg AAC hang fix and `~/.agents/diagrams/` as the default output folder).
 - Imported path: `plugins/visual-explainer/`.
-- Checked: 2026-11-18.
+- Checked: 2026-12-17.
 - Upstream author and copyright holder: Nico Bailon.
 - License: MIT; the upstream root `LICENSE` is copied here byte for byte.
 - Bundled Pele and Lucide notices: `kit/vendor/PELE-LICENSE`, preserved byte for byte (MIT and ISC).

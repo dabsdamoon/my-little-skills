@@ -224,7 +224,7 @@ Claude Code and Codex. Ask for `$visual-explainer` in Codex or
 spec, implementation, PR, and wiki connect using a diagram."
 
 Canonical source: [skills/visual-explainer](skills/visual-explainer/SKILL.md).
-The [upstream record](skills/visual-explainer/UPSTREAM.md) pins v0.15.0 and keeps
+The [upstream record](skills/visual-explainer/UPSTREAM.md) pins v0.16.0 (plus two later commits) and keeps
 the original MIT and bundled library notices. Basic rendering needs Node.js;
 the optional MCP and export helpers are not enabled by importing the skill.
 
@@ -289,7 +289,8 @@ explanations. Source: [paper-review](skills/paper-review/SKILL.md).
 
 Maintainer-authored skills listed in [LICENSING.md](LICENSING.md) are MIT licensed
 and include standalone license files. Imported skills and assets retain their
-own licenses and attribution, including Anthropic's document-skill terms.
+own licenses and attribution. Anthropic's document skills (`docx`, `pdf`,
+`pptx`, `xlsx`) are Apache 2.0 upstream.
 
 ## What's Included from Upstream
 

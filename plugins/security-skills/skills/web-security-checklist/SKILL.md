@@ -93,6 +93,7 @@ If nothing is found, say `CLEAR` and list the checks you ran.
 ### 1. Secrets (Google Secret Manager)
 
 - No secrets in code, fixtures, PR bodies, or logs. Do not commit `.env*` files other than an `.env.example` with placeholders.
+- A secret that reached git history must be rotated. Rewriting history does not revoke it: clones, forks, and caches keep the old value.
 - Locally and in agent sessions, the repo's `scripts/with-secrets.sh` fetches secrets from Google Secret Manager on demand. It exports them only into the child process it runs:
 
   ```bash
@@ -207,7 +208,7 @@ export function proxy(request: NextRequest) {
 ### 7. CSRF and cookies
 
 - Server Actions accept only POST and compare `Origin` with `Host` (or `X-Forwarded-Host`). Behind a proxy, list trusted hosts in `serverActions.allowedOrigins` rather than turning the check off.
-- A route handler (`route.ts`) that changes state using cookie auth needs its own defense. Verify `Origin` / `Sec-Fetch-Site` against the exact expected origin, and reject requests where both are missing or `Origin: null`. Add a synchronizer token, or a signed double-submit cookie. These are alternatives: pick one. OWASP discourages the naive unsigned double-submit.
+- A route handler (`route.ts`) that changes state using cookie auth needs its own defense. Verify `Origin` / `Sec-Fetch-Site` against the exact expected origin (`Sec-Fetch-Site: same-origin`; `same-site` also admits sibling subdomains), and reject requests where both are missing or `Origin: null`. Add a synchronizer token, or a signed double-submit cookie. These are alternatives: pick one. OWASP discourages the naive unsigned double-submit.
 - Never change state on GET.
 - App-owned session cookies (not Supabase's):
 
@@ -220,8 +221,9 @@ export function proxy(request: NextRequest) {
 ### 8. File uploads (OWASP)
 
 - Allowlist extensions after input validation, and validate the file type from its content. The `Content-Type` header and `file.type` / `file.name` from form data are client-supplied.
-- Generate the stored filename server-side. Limit filename length and characters, and limit the size.
-- Only authorized users may upload. Store files outside the web root, or on separate storage served through an id-to-file handler.
+- Generate the stored filename server-side. Limit filename length and characters, and limit the size at the proxy or framework body limit too, so oversized uploads are rejected before they are buffered.
+- Decode and re-encode images on the server (for example `sharp` with `limitInputPixels` against pixel-flood images) and store the re-encoded output, never the original bytes. A valid magic number alone lets a non-image through.
+- Only authorized users may upload. Store files outside the web root, or on separate storage served through an id-to-file handler. Serve them with the detected `Content-Type` and `X-Content-Type-Options: nosniff`.
 - Scan with antivirus or a sandbox, and run CDR on document types where available. CSRF-protect the upload endpoint.
 
 ### 9. Rate limiting
@@ -269,7 +271,7 @@ Key limits on the user id for authenticated routes and the IP for anonymous ones
 - [ ] No new `dangerouslySetInnerHTML`, `innerHTML`, `eval`, `new Function`, `child_process.exec`, `os.system`, or `pickle.load(s)` without a written justification.
 - [ ] The CSP comes from a nonce in `proxy.ts` (or SRI); any `'unsafe-inline'` is recorded as debt.
 - [ ] Cookie-authenticated state changes outside Server Actions check `Origin`/`Sec-Fetch-Site` and carry a CSRF token.
-- [ ] Uploads: allowlisted extension, content-based type check, generated name, size limit, stored outside the web root.
+- [ ] Uploads: allowlisted extension, content-based type check, images re-encoded, generated name, size limit, stored outside the web root.
 - [ ] Rate limits use a shared counter (WAF, Cloud Armor, or a shared store), not process memory.
 - [ ] New or bumped dependencies passed the package-safety review. Workflow actions are SHA-pinned with minimal `permissions`.
 
@@ -279,6 +281,8 @@ Checked 2026-10-26.
 
 - OWASP Top 10:2025: https://top10.owasp.org/2025
 - OWASP File Upload Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+- sharp constructor (`limitInputPixels`; checked 2026-12-17): https://sharp.pixelplumbing.com/api-constructor
+- MDN `X-Content-Type-Options` and `Sec-Fetch-Site` (checked 2026-12-17): https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options, https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site
 - OWASP CSRF Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
 - OWASP Session Management Cheat Sheet (cookie attributes, `__Host-`): https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
 - MDN Set-Cookie (`__Host-` prefix, SameSite default): https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
